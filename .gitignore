@@ -1,0 +1,37 @@
+# === Python artifacts ===
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+*.egg
+*.egg-info/
+dist/
+build/
+
+# === Poetry virtual environment ===
+.venv/
+
+# === VS Code / PyCharm ===
+.vscode/
+.idea/
+
+# === Jupyter notebooks ===
+.ipynb_checkpoints/
+
+# === System files ===
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# === Windows-specific ===
+*.lnk
+*.bak
+*.tmp
+~$*
+
+# === Logs and environments ===
+.env
+.env.*
+*.log
