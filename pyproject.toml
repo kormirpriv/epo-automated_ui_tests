@@ -1,0 +1,22 @@
+[tool.poetry]
+name = "epo-postal-api-tests"
+version = "0.1.0"
+description = ""
+authors = ["MiroslawKordiak <miroslaw.kordiak@lschq.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.12"
+pytest = "^8.3.5"
+requests = "^2.32.3"
+pyyaml = "^6.0.2"
+openpyxl = "^3.1.5"
+pandas = "^2.2.3"
+
+[tool.poetry.group.dev.dependencies]
+black = "^25.1.0"
+pytest = "^8.3.5"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
