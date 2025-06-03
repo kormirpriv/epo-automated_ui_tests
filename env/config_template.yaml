@@ -1,0 +1,9 @@
+api:
+  url: "https://api.dev.postal.enru.io/optimization/api/v2/client/"
+token_auth:
+  token_url: 'https://eponprd.b2clogin.com/eponprd.onmicrosoft.com/B2C_1A_ROPC_Auth/oauth2/v2.0/token'
+  user_manager_url: 'https://api.dev.postal.enru.io/user-manager/api/v1/server/tokens/'
+  admin_username: ''
+  admin_password: ''
+  scope: 'openid a66efd66-07ed-4ca9-857c-f80fc723942a offline_access'
+  client_id: 'a66efd66-07ed-4ca9-857c-f80fc723942a'
