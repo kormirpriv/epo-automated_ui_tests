@@ -4,6 +4,7 @@ from logging import config, getLogger
 import os
 import uuid
 from pathlib import Path
+from typing import Generator
 
 import pytest
 import requests
@@ -12,6 +13,7 @@ from requests import RequestException
 
 from utils.api_client import APIClient
 from utils.job_client import JobClient
+from utils.sftp_client import SFTPClient
 
 logger = getLogger(__name__)
 
@@ -86,3 +88,15 @@ def api_client(configuration: dict, auth_token_admin: str) -> APIClient:
 @pytest.fixture()
 def job_client(api_client: APIClient) -> JobClient:
     return JobClient(api_client=api_client)
+
+
+@pytest.fixture(scope="session")
+def sftp_client(configuration: dict) -> Generator[SFTPClient, None, None]:
+    sftp_conn = SFTPClient(
+        configuration["sftp"]["host"],
+        configuration["sftp"]["user"],
+        configuration["sftp"]["password"],
+    )
+    sftp_conn.connect()
+    yield sftp_conn
+    sftp_conn.close_connection()

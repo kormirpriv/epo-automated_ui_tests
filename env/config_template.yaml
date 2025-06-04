@@ -7,3 +7,7 @@ token_auth:
   admin_password: ''
   scope: 'openid a66efd66-07ed-4ca9-857c-f80fc723942a offline_access'
   client_id: 'a66efd66-07ed-4ca9-857c-f80fc723942a'
+sftp:
+  host: ""
+  user: ""
+  password: ""
