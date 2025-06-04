@@ -35,5 +35,7 @@ Desktop.ini
 .env
 .env.*
 *.log
+
 # === Local test configuration ===
 env/config.yaml
+data/Reports

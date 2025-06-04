@@ -10,9 +10,14 @@ import pytest
 import requests
 import yaml
 from requests import RequestException
+import zipfile
+import io
+from pathlib import Path
+import datetime
 
 from utils.api_client import APIClient
 from utils.job_client import JobClient
+from utils.report_saver import save_reports
 from utils.sftp_client import SFTPClient
 
 logger = getLogger(__name__)
@@ -83,6 +88,17 @@ def auth_token_admin(configuration: dict) -> str:
 @pytest.fixture
 def api_client(configuration: dict, auth_token_admin: str) -> APIClient:
     return APIClient(base_url=configuration["api"]["url"], token=auth_token_admin)
+
+
+def pytest_runtest_makereport(item, call):
+    if call.when == "call":
+        if call.excinfo is not None:
+            response = getattr(item, "response", None) or getattr(
+                item._request.node, "response", None
+            )
+            if response:
+                test_name = item.name
+                save_reports(response, test_name)
 
 
 @pytest.fixture()
