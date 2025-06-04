@@ -1,11 +1,18 @@
+import logging
+from urllib.error import HTTPError
+
+from requests import Response
+
 from utils.api_client import APIClient
 
 
 class JobClient:
     def __init__(self, api_client: APIClient):
         self.api = api_client
+        self.pk = None
+        self.status = None
 
-    def create_job(self, name: str, file_path: str, notes: str = "") -> dict:
+    def create_job(self, name: str, file_path: str, notes: str = "") -> str:
         with open(file_path, "rb") as f:
             files = {
                 "file": (file_path.split("/")[-1], f),
@@ -14,21 +21,73 @@ class JobClient:
                 "name": name,
                 "notes": notes,
             }
-            response = self.api.post("/jobs", files=files, data=data)
-            return response
+            try:
+                response = self.api.post("/jobs", files=files, data=data)
+                response.raise_for_status()
+            except HTTPError as e:
+                logging.error(
+                    f"Request failed: {e}\nResponse body:\n{getattr(e.response, 'text', 'No response')}"
+                )
+                raise
+            self.pk = response.json()
+            return self.pk
 
     def get_job(self, job_id: str) -> dict:
+        job_id = self.pk if self.pk else job_id
         response = self.api.get(f"/jobs/{job_id}")
         response.raise_for_status()
         data = response.json()
         return data
 
-    def set_job_attributes(self, job_id: str, attributes: list[dict]) -> dict:
+    def get_job_status(self, job_id=None) -> str:
+        job_id = self.pk if self.pk else job_id
+        status = self.get_job(job_id).get("status")
+        self.status = status
+        return self.status
+
+    def set_job_attributes(
+        self,
+        job_id: str,
+    ) -> dict:
+        attributes = self._prepare_attributes(job_id)
         endpoint = f"/jobs/{job_id}/versions-metadata/set-attrs"
         response = self.api.post(endpoint, json=attributes)
         response.raise_for_status()
+        logging.info(f"Job {job_id} set attributes: {attributes}")
         return response.json()
 
-    def optimize_job(self, job_id: str, optimization_type: str) -> dict:
+    def optimize_job(self, job_id: str, optimization_type: str) -> Response:
         payload = {"optimization_type": optimization_type}
         return self.api.post(f"/jobs/{job_id}/schedule-optimization-job", json=payload)
+
+    def _get_co_mail_facilities(self) -> list[dict]:
+        response = self.api.get("co-mail-facilities/slim")
+        response.raise_for_status()
+        data = response.json()
+        return data
+
+    def _get_address_files(self, job_id: str) -> list[dict]:
+        response = self.api.get(f"jobs/{job_id}/address-files")
+        response.raise_for_status()
+        return response.json()
+
+    def _prepare_attributes(self, job_id):
+        co_mail_facilities_pks = [
+            co_mail_facility["pk"]
+            for co_mail_facility in self._get_co_mail_facilities()
+        ]
+        attributes = [
+            {
+                "scheduled": True,
+                "is_hd_only": False,
+                "solvent_ink": False,
+                "cr_bundle_protection_enabled": False,
+                "scf_pallet_protection_enabled": False,
+                "adc_ndc_pallet_protection_enabled": False,
+                "pk": address_file["versions"][0]["pk"],
+                "add_a_name_amount": 0,
+                "co_mail_facilities_pks": co_mail_facilities_pks,
+            }
+            for address_file in self._get_address_files(job_id)
+        ]
+        return attributes
