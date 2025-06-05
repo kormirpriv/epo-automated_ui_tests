@@ -8,9 +8,9 @@ from pandas import DataFrame
 current_dir = Path(__file__).parent.parent
 
 
-def parse_raport(
+def parse_report(
     report: DataFrame,
-) -> tuple[dict[str, dict], dict[str, dict], dict[str, dict], dict[str, dict]]:
+) -> dict:
 
     title = report.iloc[2, 3]
     class_type = report.iloc[4, 3]
@@ -73,7 +73,12 @@ def parse_raport(
 
     postage = extract_block(report, row_slice, [3, 5, 8, 10], estimated_postage_labels)
 
-    return entry_levels, sortation, containerization_discount, postage
+    return {
+        "entry_levels": entry_levels,
+        "sortation": sortation,
+        "containerization_discount": containerization_discount,
+        "postage": postage,
+    }
 
 
 def parse_summary_split(df: DataFrame) -> dict:

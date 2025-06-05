@@ -91,3 +91,14 @@ class JobClient:
             for address_file in self._get_address_files(job_id)
         ]
         return attributes
+
+    def get_reports(self, job_id: str):
+        try:
+            response = self.api.get(f"/jobs/{job_id}/reports")
+            response.raise_for_status()
+        except HTTPError as e:
+            logging.error(
+                f"Request failed: {e}\nResponse body:\n{getattr(e.response, 'text', 'No response')}"
+            )
+            raise
+        return response
