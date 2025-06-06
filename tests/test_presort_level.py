@@ -1,3 +1,4 @@
+import json
 import io
 import logging
 import os
@@ -7,6 +8,7 @@ from pathlib import Path
 
 import pandas as pd
 import pytest
+from utils.api_client import APIClient
 from utils.file_uploader import FileUploader
 from utils.job_client import JobClient
 from utils.report_parser import parse_summary_split, parse_report
@@ -23,51 +25,36 @@ logger = logging.getLogger(__name__)
 
 class TestJobOptimizationReport:
 
+    with open(
+        str(Path(__file__).parent.parent / "tests/data/test_cases_scheduled.json"),
+        encoding="utf-8",
+    ) as f:
+        raw_data = json.load(f)
+        test_cases = [
+            (d["local_files"], d["bct_file_path"], d["results"], d["id"])
+            for d in raw_data
+        ]
+        test_ids = [d["id"] for d in raw_data]
+
     @pytest.mark.parametrize(
-        "local_files, bct_file_path, expected_results",
-        [
-            (
-                [
-                    "24MXD04_FISALAD1_17329_zip3_5prd.csv",
-                    "24MXD04_LASCANR1_50774_36932_zip3_5prd.csv",
-                    "24MXD04_TWC_36932_zip3_5prd.csv",
-                ],
-                "tests/data/bct_files/bct_zip3_5prd.xlsx",
-                {
-                    "17329-FISH ALASKA.xlsx": {
-                        "sortation": {"mxd": {"before_non_hd": 1, "after_non_hd": 1}}
-                    },
-                    "36932-Twice.xlsx": {
-                        "sortation": {"mxd": {"before_non_hd": 5, "after_non_hd": 5}}
-                    },
-                    "50774-LASCANA.xlsx": {
-                        "sortation": {"mxd": {"before_non_hd": 1, "after_non_hd": 1}}
-                    },
-                    "summary": "Summary Split - test_zip3_5prd.xlsx",
-                    "locations": {
-                        "24MXD04_FISALAD1_17329_zip3_5prd.csv": {"MXD": 1},
-                        "24MXD04_LASCANR1_50774_36932_zip3_5prd.csv": {"MXD": 1},
-                        "24MXD04_TWC_36932_zip3_5prd.csv": {"MXD": 5},
-                    },
-                },
-            )
-        ],
+        "local_files, bct_file_path, expected_results, test_id", test_cases, ids=test_ids
     )
-    def test_optimize_schedule(
+    def test_optimize_scheduled(
         self,
         job_client: JobClient,
         sftp_client: SFTPClient,
         local_files: list[str],
         bct_file_path: str,
         expected_results: dict,
-        request,
+        test_id: str,
+        request
     ):
         file_path = str(Path(__file__).parent.parent / bct_file_path)
         uploaded_files = FileUploader.process_files(
             sftp_client=sftp_client, local_files=local_files
         )
         job_client.create_job(
-            name="test_zip3_5prd", file_path=file_path, notes="automated_test"
+            name=f"test_{test_id}", file_path=file_path, notes="automated_test"
         )
         job_client.set_job_attributes(job_client.pk)
         response = job_client.optimize_job(job_client.pk, "FULL")

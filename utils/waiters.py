@@ -5,7 +5,7 @@ from utils.job_client import JobClient
 
 
 def wait_for_completion(
-    job_client: JobClient, timeout: int = 300, poll_interval: int = 5
+    job_client: JobClient, timeout: int = 600, poll_interval: int = 5
 ) -> str:
     """
     Waits until the job reaches a terminal state or the timeout is exceeded.

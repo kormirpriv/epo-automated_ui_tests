@@ -76,7 +76,7 @@ def auth_token(configuration: dict, user: str, pswd: str) -> str:
         raise ValueError(e)
 
 
-@pytest.fixture(scope="session")
+@pytest.fixture()
 def auth_token_admin(configuration: dict) -> str:
     return auth_token(
         configuration,
@@ -106,7 +106,7 @@ def job_client(api_client: APIClient) -> JobClient:
     return JobClient(api_client=api_client)
 
 
-@pytest.fixture(scope="session")
+@pytest.fixture()
 def sftp_client(configuration: dict) -> Generator[SFTPClient, None, None]:
     sftp_conn = SFTPClient(
         configuration["sftp"]["host"],

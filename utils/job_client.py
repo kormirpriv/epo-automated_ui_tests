@@ -1,8 +1,7 @@
 import logging
-from urllib.error import HTTPError
 
 from requests import Response
-
+from requests.exceptions import HTTPError
 from utils.api_client import APIClient
 
 
