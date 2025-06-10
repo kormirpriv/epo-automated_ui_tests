@@ -1,0 +1,129 @@
+[{
+    "id": "zip3_scf",
+    "local_files": [
+      "24MXD04_AMELEGR1_60369_zip3_unique_zip5.csv"
+    ],
+    "bct_file_path": "tests/data/bct_files/bct_zip3_unique_zip5_scf.xlsx",
+    "results": {
+      "15131-Aviation Safety.xlsx": {
+        "containerization_discount": {
+          "scf_non_cr": {
+            "before_non_hd": 86,
+            "after_non_hd": 86
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "zip3_non_scf",
+    "local_files": [
+      "24MXD04_AMELEGR1_60369_zip3_non_scf.csv"
+    ],
+    "bct_file_path": "tests/data/bct_files/bct_zip3_non_scf.xlsx",
+    "results": {
+      "15131-Aviation Safety.xlsx": {
+        "containerization_discount": {
+          "scf_non_cr": {
+            "before_non_hd": 0,
+            "after_non_hd": 0
+          }
+        }
+      }
+    }
+  },
+
+  {
+    "id": "zip5_non_scf",
+    "local_files": [
+      "24MXD04_AMELEGR1_60369_zip5_v1_non_scf.csv",
+      "24MXD04_AMELEGR1_60369_zip5_v2_non_scf.csv"
+    ],
+    "bct_file_path": "tests/data/bct_files/bct_zip5_v1_v2_non_scf.xlsx",
+    "results": {
+      "15131-Aviation Safety.xlsx": {
+        "containerization_discount": {
+          "scf_non_cr": {
+            "before_non_hd": 0,
+            "after_non_hd": 0
+          }
+        }
+      }
+    }
+  },
+   {
+    "id": "zip5_scf",
+    "local_files": [
+      "24MXD04_AMELEGR1_60369_zip5_v1_scf.csv",
+      "24MXD04_AMELEGR1_60369_zip5_v2_scf.csv"
+    ],
+    "bct_file_path": "tests/data/bct_files/bct_zip5_scf.xlsx",
+    "results": {
+      "15131-Aviation Safety.xlsx": {
+        "containerization_discount": {
+          "scf_non_cr": {
+            "before_non_hd": 0,
+            "after_non_hd": 120
+          }
+        }
+      }
+    }
+  },
+    {
+    "id": "zip5_mix_scf_crp",
+    "local_files": [
+      "24MXD04_AMELEGR1_60369_v1_mix_scf_crp.csv",
+      "24MXD04_AMELEGR1_60369_v2_mix_scf_crp.csv",
+      "24MXD04_AMELEGR1_60369_v3_mix_scf_crp.csv"
+    ],
+    "bct_file_path": "tests/data/bct_files/bct_mix_set_scf_crp_pallet_v1_v2_v3.xlsx",
+    "results": {
+      "15131-Aviation Safety.xlsx": {
+        "containerization_discount": {
+          "delivery_sort": {
+            "before_non_hd": 0,
+            "after_non_hd": 25
+          },
+          "scf_non_cr": {
+            "before_non_hd": 0,
+            "after_non_hd": 114
+          }
+        }
+      }
+    }
+  },
+    {
+    "id": "zip5_crp_pallet",
+    "local_files": [
+      "24MXD04_AVS_15131_1517_crp_pallet.csv"
+    ],
+    "bct_file_path": "tests/data/bct_files/bct_1517_crp_pallet.xlsx",
+    "results": {
+      "15131-Aviation Safety.xlsx": {
+        "containerization_discount": {
+          "delivery_sort": {
+            "before_non_hd": 1517,
+            "after_non_hd": 1517
+          }
+        }
+      }
+    }
+  },
+{
+    "id": "zip5_non_crp_pallet",
+    "local_files": [
+      "24MXD04_AVS_15131_1516_non_crp_pallet.csv"
+    ],
+    "bct_file_path": "tests/data/bct_files/bct_1516_non_crp_pallet.xlsx",
+    "results": {
+      "15131-Aviation Safety.xlsx": {
+        "containerization_discount": {
+          "delivery_sort": {
+            "before_non_hd": 0,
+            "after_non_hd": 0
+          }
+        }
+      }
+    }
+  }
+]

@@ -65,7 +65,7 @@ def parse_report(
         "scf_discount_cr",
     ]
     containerization_discount = extract_block(
-        report, slice(34, 37), [3, 5, 8, 10], containerization_discount_labels
+        report, slice(33, 36), [3, 5, 8, 10], containerization_discount_labels
     )
 
     estimated_postage_labels = ["a", "b", "c", "d", "e", "f"]
