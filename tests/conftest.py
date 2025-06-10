@@ -116,3 +116,24 @@ def sftp_client(configuration: dict) -> Generator[SFTPClient, None, None]:
     sftp_conn.connect()
     yield sftp_conn
     sftp_conn.close_connection()
+
+
+@pytest.fixture(scope="function")
+def configure_postage(api_client: APIClient, configuration: dict):
+    response = api_client.get("postage/postage-effective-dates")
+    response.raise_for_status()
+    initial_postage_pk = response.json()[0]["pk"]
+    test_postage_pk = configuration.get("postal_configuration").get("postage_pk")
+    response = api_client.patch(
+        f"postage/postage-effective-dates",
+        params={"postage_effective_date_pk": test_postage_pk},
+    )
+    response.raise_for_status()
+    yield
+    response = api_client.patch(
+        f"postage/postage-effective-dates",
+        params={"postage_effective_date_pk": initial_postage_pk},
+    )
+    response.raise_for_status()
+
+

@@ -37,7 +37,9 @@ class TestJobOptimizationReport:
         test_ids = [d["id"] for d in raw_data]
 
     @pytest.mark.parametrize(
-        "local_files, bct_file_path, expected_results, test_id", test_cases, ids=test_ids
+        "local_files, bct_file_path, expected_results, test_id",
+        test_cases,
+        ids=test_ids,
     )
     def test_optimize_scheduled(
         self,
@@ -47,7 +49,8 @@ class TestJobOptimizationReport:
         bct_file_path: str,
         expected_results: dict,
         test_id: str,
-        request
+        request,
+        configuration: dict
     ):
         file_path = str(Path(__file__).parent.parent / bct_file_path)
         uploaded_files = FileUploader.process_files(
@@ -62,7 +65,7 @@ class TestJobOptimizationReport:
         assert (
             response.status_code == 200
         ), f"Unexpected status from {response.url} - {response.text}"
-        status = wait_for_completion(job_client)
+        status = wait_for_completion(job_client, timeout=configuration.get("postal_configuration").get("job_timeout"))
         assert status == "COMPLETED", f" Unexpected status for job: {job_client.pk}"
         response = job_client.get_reports(job_client.pk)
         assert (

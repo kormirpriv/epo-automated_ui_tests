@@ -1,13 +1,17 @@
 api:
-  url: "https://api.dev.postal.enru.io/optimization/api/v2/client/"
+  url: ${API_BASE_URL}
 token_auth:
-  token_url: 'https://eponprd.b2clogin.com/eponprd.onmicrosoft.com/B2C_1A_ROPC_Auth/oauth2/v2.0/token'
-  user_manager_url: 'https://api.dev.postal.enru.io/user-manager/api/v1/server/tokens/'
-  admin_username: ''
-  admin_password: ''
-  scope: 'openid a66efd66-07ed-4ca9-857c-f80fc723942a offline_access'
-  client_id: 'a66efd66-07ed-4ca9-857c-f80fc723942a'
+  token_url: ${ROPC_SPN_URL}
+  user_manager_url: ${USER_MANAGER_URL}
+  admin_username: ${ROPC_ADMIN_SPN_USER_NAME}
+  admin_password: ${ROPC_ADMIN_SPN_PASSWORD}
+  scope: ${ROPC_SPN_SCOPE}
+  client_id: ${ROPC_SPN_CLIENT_ID}
 sftp:
-  host: ""
-  user: ""
-  password: ""
+  host: ${SFTP_HOST}
+  user: ${SFTP_USER}
+  password: ${SFTP_PASSWORD}
+postal_configuration:
+  postage_pk: ${POSTAGE_PK}
+  job_timeout: ${JOB_TIMEOUT}
+

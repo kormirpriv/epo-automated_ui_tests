@@ -1,0 +1,55 @@
+name: Postal API tests - Testing
+
+on:
+  schedule:
+    - cron: "0 3 * * *" # Run every day at 3am UTC
+  workflow_dispatch:
+
+
+
+
+jobs:
+  Tests:
+    name: Optimization job tests - Testing environment
+    runs-on: self-hosted
+    environment: ${{inputs.environment || 'testing'}}
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v4
+      - name: Install Poetry
+        run: |
+          pipx install poetry==1.8.3
+          echo "$HOME/.local/bin" >> $GITHUB_PATH
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        id: setup-python
+        with:
+          python-version-file: pyproject.toml
+          cache: poetry
+      - name: Configure dependencies
+        run: poetry install
+      - name: Set config
+        env:
+          ROPC_ADMIN_SPN_PASSWORD: ${{secrets.ROPC_ADMIN_SPN_PASSWORD}}
+          ROPC_ADMIN_SPN_USER_NAME: ${{vars.ROPC_ADMIN_SPN_USER_NAME}}
+          ROPC_SPN_CLIENT_ID: ${{vars.ROPC_SPN_CLIENT_ID}}
+          ROPC_SPN_URL: ${{vars.ROPC_SPN_URL}}
+          ROPC_SPN_SCOPE: ${{vars.ROPC_SPN_SCOPE}}
+          USER_MANAGER_URL: ${{vars.USER_MANAGER_URL}}
+
+          SFTP_HOST: ${{vars.SFTP_HOST}}
+          SFTP_USER: ${{vars.SFTP_USER}}
+          SFTP_PASSWORD: ${{secrets.SFTP_PASSWORD}}
+
+          API_BASE_URL: ${{vars.API_BASE_URL}}
+
+          POSTAGE_PK: ${{vars.POSTAGE_PK}}
+          JOB_TIMEOUT: ${{vars.JOB_TIMEOUT}}
+
+        run: |
+          envsubst < env/config_template.yaml > env/config.yaml
+          sync
+          cat env/config.yaml
+      - name: Run API tests
+        run: |
+          poetry run pytest -v tests/

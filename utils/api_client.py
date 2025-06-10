@@ -48,9 +48,14 @@ class APIClient:
         response = requests.head(next_url, headers=self.headers, verify=self.verify)
         return response
 
-    def patch(self, endpoint, data=None, json=None):
+    def patch(self, endpoint, data=None, json=None, params=None):
         url = f"{self.base_url}{endpoint}"
         response = requests.patch(
-            url, headers=self.headers, data=data, json=json, verify=self.verify
+            url,
+            headers=self.headers,
+            data=data,
+            json=json,
+            params=params,
+            verify=self.verify,
         )
         return response
