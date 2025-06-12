@@ -12,24 +12,37 @@ class JobClient:
         self.status = None
 
     def create_job(self, name: str, file_path: str, notes: str = "") -> str:
-        with open(file_path, "rb") as f:
-            files = {
-                "file": (file_path.split("/")[-1], f),
-            }
-            data = {
-                "name": name,
-                "notes": notes,
-            }
+        max_attempts = 3
+        delay = 10
+
+        for attempt in range(1, max_attempts + 1):
             try:
-                response = self.api.post("/jobs", files=files, data=data)
-                response.raise_for_status()
+                with open(file_path, "rb") as f:
+                    files = {
+                        "file": (file_path.split("/")[-1], f),
+                    }
+                    data = {
+                        "name": name,
+                        "notes": notes,
+                    }
+                    logging.info(f"Attempt {attempt}: Creating job with file {file_path}")
+                    response = self.api.post("/jobs", files=files, data=data)
+                    response.raise_for_status()
+                    self.pk = response.json()
+                    logging.info(f"Job created successfully: {self.pk}")
+                    return self.pk
+
             except HTTPError as e:
-                logging.error(
-                    f"Request failed: {e}\nResponse body:\n{getattr(e.response, 'text', 'No response')}"
+                logging.warning(
+                    f"Attempt {attempt} failed: {e}\n"
+                    f"Response body: {getattr(e.response, 'text', 'No response')}"
                 )
-                raise
-            self.pk = response.json()
-            return self.pk
+
+            if attempt < max_attempts:
+                logging.sleep(delay)
+            else:
+                logging.error(f"All {max_attempts} attempts to create job failed.")
+                raise RuntimeError("Failed to create job after multiple attempts")
 
     def get_job(self, job_id: str) -> dict:
         job_id = self.pk if self.pk else job_id
