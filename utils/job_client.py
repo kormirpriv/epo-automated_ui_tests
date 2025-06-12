@@ -1,4 +1,5 @@
 import logging
+import time
 
 from requests import Response
 from requests.exceptions import HTTPError
@@ -25,7 +26,9 @@ class JobClient:
                         "name": name,
                         "notes": notes,
                     }
-                    logging.info(f"Attempt {attempt}: Creating job with file {file_path}")
+                    logging.info(
+                        f"Attempt {attempt}: Creating job with file {file_path}"
+                    )
                     response = self.api.post("/jobs", files=files, data=data)
                     response.raise_for_status()
                     self.pk = response.json()
@@ -39,7 +42,7 @@ class JobClient:
                 )
 
             if attempt < max_attempts:
-                logging.sleep(delay)
+                time.sleep(delay)
             else:
                 logging.error(f"All {max_attempts} attempts to create job failed.")
                 raise RuntimeError("Failed to create job after multiple attempts")
