@@ -3,22 +3,19 @@ from logging import config, getLogger
 
 import os
 import uuid
-from pathlib import Path
 from typing import Generator
 
 import pytest
 import requests
 import yaml
 from requests import RequestException
-import zipfile
-import io
 from pathlib import Path
-import datetime
 
 from utils.api_client import APIClient
 from utils.job_client import JobClient
 from utils.report_saver import save_reports
 from utils.sftp_client import SFTPClient
+from utils.line_configuration import remove_facilities, configure_facility_and_lines
 
 logger = getLogger(__name__)
 
@@ -137,3 +134,35 @@ def configure_postage(api_client: APIClient, configuration: dict):
     response.raise_for_status()
 
 
+@pytest.fixture(scope="session", autouse=True)
+def configure_lines(configuration: dict):
+    auth_token_admin = auth_token(
+        configuration,
+        user=configuration.get("token_auth").get("admin_username"),
+        pswd=configuration.get("token_auth").get("admin_password"),
+    )
+    api_client = APIClient(base_url=configuration["api"]["url"], token=auth_token_admin)
+
+    initial_line_configuration = remove_facilities(api_client)
+
+    line_configuration = [
+        {
+            "name": "test_facility",
+            "line_configs": [
+                {
+                    "pockets": 35,
+                    "min_quantity_per_line": 1,
+                    "max_quantity_all_lines": 4000000,
+                    "grouped_lines": 4,
+                    "is_hd_only": False,
+                    "solvent_ink": False,
+                }
+            ],
+            "zip_ranges": [{"start": "00000", "end": "99999"}],
+        }
+    ]
+
+    configure_facility_and_lines(api_client, facilities=line_configuration)
+    yield
+    remove_facilities(api_client)
+    configure_facility_and_lines(api_client, facilities=initial_line_configuration)
