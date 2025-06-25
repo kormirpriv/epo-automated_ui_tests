@@ -50,11 +50,11 @@ class TestJobOptimizationReport:
         expected_results: dict,
         test_id: str,
         request,
-        configuration: dict
+        configuration: dict,
     ):
         file_path = str(Path(__file__).parent.parent / bct_file_path)
         uploaded_files = FileUploader.process_files(
-            sftp_client=sftp_client, local_files=local_files
+            sftp_client=sftp_client, dir="presort_level", local_files=local_files
         )
         job_client.create_job(
             name=f"test_{test_id}", file_path=file_path, notes="automated_test"
@@ -65,7 +65,10 @@ class TestJobOptimizationReport:
         assert (
             response.status_code == 200
         ), f"Unexpected status from {response.url} - {response.text}"
-        status = wait_for_completion(job_client, timeout=configuration.get("postal_configuration").get("job_timeout"))
+        status = wait_for_completion(
+            job_client,
+            timeout=configuration.get("postal_configuration").get("job_timeout"),
+        )
         assert status == "COMPLETED", f" Unexpected status for job: {job_client.pk}"
         response = job_client.get_reports(job_client.pk)
         assert (

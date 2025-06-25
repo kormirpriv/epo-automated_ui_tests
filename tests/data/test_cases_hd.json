@@ -1,0 +1,78 @@
+[
+    {
+        "id": "cart_hd",
+        "local_files": [
+            "24MXD04_FISALAD1_17329_zip5_cart_mini_hd.csv",
+            "24MXD04_LASCANR1_50774_zip5_cart_mini_hd.csv",
+            "24MXD04_TWC_36932_zip5_cart_mini_hd.csv"
+        ],
+        "bct_file_path": "tests/data/bct_files/hd_only/bct_mini_hd.xlsx",
+        "results": {
+            "17329-FISH ALASKA.xlsx": {
+                "sortation": {
+                    "cr_hd": {
+                        "before_hd": 150,
+                        "after_hd": 0
+                    },
+                    "cr_hd_plus": {
+                        "before_hd": 0,
+                        "after_hd": 150
+                    }
+                }
+            },
+            "36932-Twice.xlsx": {
+                "sortation": {
+                    "cr_hd": {
+                        "before_hd": 150,
+                        "after_hd": 150
+                    },
+                    "cr_hd_plus": {
+                        "before_hd": 0,
+                        "after_hd": 0
+                    }
+                }
+            },
+            "50774-LASCANA.xlsx": {
+                "sortation": {
+                    "cr_hd": {
+                        "before_hd": 150,
+                        "after_hd": 0
+                    },
+                    "cr_hd_plus": {
+                        "before_hd": 0,
+                        "after_hd": 150
+                    }
+                }
+            },
+            "summary": "Summary Split - test_cart_hd.xlsx",
+            "locations": {
+                "24MXD04_FISALAD1_17329_zip5_cart_mini_hd.csv": {
+                    "HD_plus": 150
+                },
+                "24MXD04_LASCANR1_50774_zip5_cart_mini_hd.csv": {
+                    "HD_plus": 150
+                },
+                "24MXD04_TWC_36932_zip5_cart_mini_hd.csv": {
+                    "HD_plus": 150
+                }
+            }
+        },
+        "line_config": [
+            {
+                "name": "York_HD",
+                "zip_ranges": [{"start": "00000", "end": "99999"}],
+                "line_configs": [
+                    {
+                        "pockets": 3,
+                        "min_quantity_per_line": 1,
+                        "max_quantity_all_lines": 200000,
+                        "grouped_lines": 2,
+                        "is_hd_only": true,
+                        "solvent_ink": false
+                    }
+                ]
+            }
+        ]
+    }
+
+]

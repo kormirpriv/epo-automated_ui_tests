@@ -5,7 +5,7 @@
       "24MXD04_LASCANR1_50774_36932_zip3_5prd.csv",
       "24MXD04_TWC_36932_zip3_5prd.csv"
     ],
-    "bct_file_path": "tests/data/bct_files/bct_zip3_5prd.xlsx",
+    "bct_file_path": "tests/data/bct_files/presort_level/bct_zip3_5prd.xlsx",
     "results": {
       "17329-FISH ALASKA.xlsx": {
         "sortation": {
@@ -52,7 +52,7 @@
       "24MXD04_LASCANR1_50774_36932_zip3_6prd.csv",
       "24MXD04_TWC_36932_zip3_6prd.csv"
     ],
-    "bct_file_path": "tests/data/bct_files/bct_zip3_6prd.xlsx",
+    "bct_file_path": "tests/data/bct_files/presort_level/bct_zip3_6prd.xlsx",
     "results": {
       "17329-FISH ALASKA.xlsx": {
         "sortation": {
@@ -103,7 +103,7 @@
       "24MXD04_LASCANR1_50774_36932_zip3_9std.csv",
       "24MXD04_TWC_36932_zip3_9std.csv"
     ],
-    "bct_file_path": "tests/data/bct_files/bct_zip3_9std.xlsx",
+    "bct_file_path": "tests/data/bct_files/presort_level/bct_zip3_9std.xlsx",
     "results": {
       "17329-FISH ALASKA.xlsx": {
         "sortation": {
@@ -150,7 +150,7 @@
       "24MXD04_LASCANR1_50774_36932_zip3_10std.csv",
       "24MXD04_TWC_36932_zip3_10std.csv"
     ],
-    "bct_file_path": "tests/data/bct_files/bct_zip3_10std.xlsx",
+    "bct_file_path": "tests/data/bct_files/presort_level/bct_zip3_10std.xlsx",
     "results": {
       "17329-FISH ALASKA.xlsx": {
         "sortation": {
@@ -209,7 +209,7 @@
       "24MXD04_LASCANR1_50774_36932_zip5_5prd.csv",
       "24MXD04_TWC_36932_zip5_5prd.csv"
     ],
-    "bct_file_path": "tests/data/bct_files/bct_zip5_5prd.xlsx",
+    "bct_file_path": "tests/data/bct_files/presort_level/bct_zip5_5prd.xlsx",
     "results": {
       "17329-FISH ALASKA.xlsx": {
         "sortation": {
@@ -256,7 +256,7 @@
       "24MXD04_LASCANR1_50774_36932_zip5_6prd.csv",
       "24MXD04_TWC_36932_zip5_6prd.csv"
     ],
-    "bct_file_path": "tests/data/bct_files/bct_zip5_6prd.xlsx",
+    "bct_file_path": "tests/data/bct_files/presort_level/bct_zip5_6prd.xlsx",
     "results": {
       "17329-FISH ALASKA.xlsx": {
         "sortation": {
@@ -307,7 +307,7 @@
       "24MXD04_LASCANR1_50774_36932_zip5_9std.csv",
       "24MXD04_TWC_36932_zip5_9std.csv"
     ],
-    "bct_file_path": "tests/data/bct_files/bct_zip5_9std.xlsx",
+    "bct_file_path": "tests/data/bct_files/presort_level/bct_zip5_9std.xlsx",
     "results": {
       "17329-FISH ALASKA.xlsx": {
         "sortation": {
@@ -354,7 +354,7 @@
       "24MXD04_LASCANR1_50774_36932_zip5_10std.csv",
       "24MXD04_TWC_36932_zip5_10std.csv"
     ],
-    "bct_file_path": "tests/data/bct_files/bct_zip5_10std.xlsx",
+    "bct_file_path": "tests/data/bct_files/presort_level/bct_zip5_10std.xlsx",
     "results": {
       "17329-FISH ALASKA.xlsx": {
         "sortation": {
@@ -413,7 +413,7 @@
       "24MXD04_LASCANR1_50774_36932_zip5_14std.csv",
       "24MXD04_TWC_36932_zip5_14std.csv"
     ],
-    "bct_file_path": "tests/data/bct_files/bct_zip5_14std.xlsx",
+    "bct_file_path": "tests/data/bct_files/presort_level/bct_zip5_14std.xlsx",
     "results": {
       "17329-FISH ALASKA.xlsx": {
         "sortation": {
@@ -472,7 +472,7 @@
       "24MXD04_LASCANR1_50774_36932_zip5_15std.csv",
       "24MXD04_TWC_36932_zip5_15std.csv"
     ],
-    "bct_file_path": "tests/data/bct_files/bct_zip5_15std.xlsx",
+    "bct_file_path": "tests/data/bct_files/presort_level/bct_zip5_15std.xlsx",
     "results": {
       "17329-FISH ALASKA.xlsx": {
         "sortation": {
@@ -531,7 +531,7 @@
       "24MXD04_LASCANR1_50774_zip5_cart_5prd.csv",
       "24MXD04_TWC_36932_zip5_cart_5prd.csv"
     ],
-    "bct_file_path": "tests/data/bct_files/bct_zip5_cart_5prd.xlsx",
+    "bct_file_path": "tests/data/bct_files/presort_level/bct_zip5_cart_5prd.xlsx",
     "results": {
       "17329-FISH ALASKA.xlsx": {
         "sortation": {
@@ -578,7 +578,7 @@
       "24MXD04_LASCANR1_50774_zip5_cart_6prd.csv",
       "24MXD04_TWC_36932_zip5_cart_6prd.csv"
     ],
-    "bct_file_path": "tests/data/bct_files/bct_zip5_cart_6prd.xlsx",
+    "bct_file_path": "tests/data/bct_files/presort_level/bct_zip5_cart_6prd.xlsx",
     "results": {
       "17329-FISH ALASKA.xlsx": {
         "sortation": {
@@ -629,7 +629,7 @@
       "24MXD04_LASCANR1_50774_zip5_cart_10std.csv",
       "24MXD04_TWC_36932_zip5_cart_10std.csv"
     ],
-    "bct_file_path": "tests/data/bct_files/bct_zip5_cart_10std.xlsx",
+    "bct_file_path": "tests/data/bct_files/presort_level/bct_zip5_cart_10std.xlsx",
     "results": {
       "17329-FISH ALASKA.xlsx": {
         "sortation": {
@@ -686,7 +686,7 @@
     "local_files": [
       "24MXD04_AVS_15131_zip5_cart_124std.csv"
     ],
-    "bct_file_path": "tests/data/bct_files/bct_zip5_cart_124std.xlsx",
+    "bct_file_path": "tests/data/bct_files/presort_level/bct_zip5_cart_124std.xlsx",
     "results": {
       "15131-Aviation Safety.xlsx": {
         "sortation": {
@@ -713,7 +713,7 @@
     "local_files": [
       "24MXD04_AVS_15131_zip5_cart_125std.csv"
     ],
-    "bct_file_path": "tests/data/bct_files/bct_zip5_cart_125std.xlsx",
+    "bct_file_path": "tests/data/bct_files/presort_level/bct_zip5_cart_125std.xlsx",
     "results": {
       "15131-Aviation Safety.xlsx": {
         "sortation": {
@@ -740,7 +740,7 @@
     "local_files": [
       "24MXD04_AVS_15131_zip5_cart_299std.csv"
     ],
-    "bct_file_path": "tests/data/bct_files/bct_zip5_cart_299std.xlsx",
+    "bct_file_path": "tests/data/bct_files/presort_level/bct_zip5_cart_299std.xlsx",
     "results": {
       "15131-Aviation Safety.xlsx": {
         "sortation": {
@@ -767,7 +767,7 @@
     "local_files": [
       "24MXD04_AVS_15131_zip5_cart_300std.csv"
     ],
-    "bct_file_path": "tests/data/bct_files/bct_zip5_cart_300std.xlsx",
+    "bct_file_path": "tests/data/bct_files/presort_level/bct_zip5_cart_300std.xlsx",
     "results": {
       "15131-Aviation Safety.xlsx": {
         "sortation": {

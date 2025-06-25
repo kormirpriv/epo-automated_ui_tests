@@ -1,7 +1,12 @@
+import time
+from contextlib import contextmanager
+
 from utils.api_client import APIClient
 import base64
 from logging import getLogger
 from pathlib import Path
+
+from utils.auth import auth_token
 
 logger = getLogger(__name__)
 
@@ -122,3 +127,52 @@ def extract_fields(data: list[dict]) -> list[dict]:
         }
         for item in data
     ]
+
+
+@contextmanager
+def config_lines(
+    configuration: dict,
+    name: str = "test_facility",
+    pockets: int = 35,
+    min_quantity_per_line: int = 1,
+    max_quantity_all_lines: int = 4000000,
+    grouped_lines: int = 4,
+    is_hd_only: bool = False,
+    solvent_ink: bool = False,
+    config_dict: list = None,
+):
+
+    auth_token_admin = auth_token(
+        configuration,
+        user=configuration.get("token_auth").get("admin_username"),
+        pswd=configuration.get("token_auth").get("admin_password"),
+    )
+    api_client = APIClient(base_url=configuration["api"]["url"], token=auth_token_admin)
+
+    initial_line_configuration = remove_facilities(api_client)
+
+    if config_dict:
+        line_configuration = config_dict
+    else:
+        line_configuration = [
+            {
+                "name": name,
+                "line_configs": [
+                    {
+                        "pockets": pockets,
+                        "min_quantity_per_line": min_quantity_per_line,
+                        "max_quantity_all_lines": max_quantity_all_lines,
+                        "grouped_lines": grouped_lines,
+                        "is_hd_only": is_hd_only,
+                        "solvent_ink": solvent_ink,
+                    }
+                ],
+                "zip_ranges": [{"start": "00000", "end": "99999"}],
+            }
+        ]
+    try:
+        configure_facility_and_lines(api_client, facilities=line_configuration)
+        yield
+    finally:
+        remove_facilities(api_client)
+        configure_facility_and_lines(api_client, facilities=initial_line_configuration)

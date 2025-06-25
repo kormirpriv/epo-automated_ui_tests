@@ -3,7 +3,7 @@
     "local_files": [
       "24MXD04_AMELEGR1_60369_zip3_unique_zip5.csv"
     ],
-    "bct_file_path": "tests/data/bct_files/bct_zip3_unique_zip5_scf.xlsx",
+    "bct_file_path": "tests/data/bct_files/pallet_level/bct_zip3_unique_zip5_scf.xlsx",
     "results": {
       "15131-Aviation Safety.xlsx": {
         "containerization_discount": {
@@ -20,7 +20,7 @@
     "local_files": [
       "24MXD04_AMELEGR1_60369_zip3_non_scf.csv"
     ],
-    "bct_file_path": "tests/data/bct_files/bct_zip3_non_scf.xlsx",
+    "bct_file_path": "tests/data/bct_files/pallet_level/bct_zip3_non_scf.xlsx",
     "results": {
       "15131-Aviation Safety.xlsx": {
         "containerization_discount": {
@@ -39,7 +39,7 @@
       "24MXD04_AMELEGR1_60369_zip5_v1_non_scf.csv",
       "24MXD04_AMELEGR1_60369_zip5_v2_non_scf.csv"
     ],
-    "bct_file_path": "tests/data/bct_files/bct_zip5_v1_v2_non_scf.xlsx",
+    "bct_file_path": "tests/data/bct_files/pallet_level/bct_zip5_v1_v2_non_scf.xlsx",
     "results": {
       "15131-Aviation Safety.xlsx": {
         "containerization_discount": {
@@ -57,7 +57,7 @@
       "24MXD04_AMELEGR1_60369_zip5_v1_scf.csv",
       "24MXD04_AMELEGR1_60369_zip5_v2_scf.csv"
     ],
-    "bct_file_path": "tests/data/bct_files/bct_zip5_scf.xlsx",
+    "bct_file_path": "tests/data/bct_files/pallet_level/bct_zip5_scf.xlsx",
     "results": {
       "15131-Aviation Safety.xlsx": {
         "containerization_discount": {
@@ -76,7 +76,7 @@
       "24MXD04_AMELEGR1_60369_v2_mix_scf_crp.csv",
       "24MXD04_AMELEGR1_60369_v3_mix_scf_crp.csv"
     ],
-    "bct_file_path": "tests/data/bct_files/bct_mix_set_scf_crp_pallet_v1_v2_v3.xlsx",
+    "bct_file_path": "tests/data/bct_files/pallet_level/bct_mix_set_scf_crp_pallet_v1_v2_v3.xlsx",
     "results": {
       "15131-Aviation Safety.xlsx": {
         "containerization_discount": {
@@ -97,7 +97,7 @@
     "local_files": [
       "24MXD04_AVS_15131_1517_crp_pallet.csv"
     ],
-    "bct_file_path": "tests/data/bct_files/bct_1517_crp_pallet.xlsx",
+    "bct_file_path": "tests/data/bct_files/pallet_level/bct_1517_crp_pallet.xlsx",
     "results": {
       "15131-Aviation Safety.xlsx": {
         "containerization_discount": {
@@ -114,7 +114,7 @@
     "local_files": [
       "24MXD04_AVS_15131_1516_non_crp_pallet.csv"
     ],
-    "bct_file_path": "tests/data/bct_files/bct_1516_non_crp_pallet.xlsx",
+    "bct_file_path": "tests/data/bct_files/pallet_level/bct_1516_non_crp_pallet.xlsx",
     "results": {
       "15131-Aviation Safety.xlsx": {
         "containerization_discount": {

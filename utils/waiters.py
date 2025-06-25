@@ -19,7 +19,7 @@ def wait_for_completion(
     start_time = time.time()
     status = job_client.get_job_status()
 
-    while status not in ["COMPLETED", "ERROR"]:
+    while status not in ["COMPLETED", "ERROR", "HD COMPLETED"]:
         if time.time() - start_time > timeout:
             raise TimeoutError(f"Job did not complete within {timeout} seconds.")
         logging.info(f"Waiting... current status: {status}")

@@ -86,21 +86,31 @@ class JobClient:
         response.raise_for_status()
         return response.json()
 
-    def _prepare_attributes(self, job_id):
+    def _prepare_attributes(
+        self,
+        job_id: str,
+        scheduled: bool = True,
+        is_hd_only: bool = False,
+        solvent_ink: bool = False,
+        cr_bundle_protection_enabled: bool = False,
+        scf_pallet_protection_enabled: bool = False,
+        adc_ndc_pallet_protection_enabled: bool = False,
+        add_a_name_amount: int = 0,
+    ):
         co_mail_facilities_pks = [
             co_mail_facility["pk"]
             for co_mail_facility in self._get_co_mail_facilities()
         ]
         attributes = [
             {
-                "scheduled": True,
-                "is_hd_only": False,
-                "solvent_ink": False,
-                "cr_bundle_protection_enabled": False,
-                "scf_pallet_protection_enabled": False,
-                "adc_ndc_pallet_protection_enabled": False,
+                "scheduled": scheduled,
+                "is_hd_only": is_hd_only,
+                "solvent_ink": solvent_ink,
+                "cr_bundle_protection_enabled": cr_bundle_protection_enabled,
+                "scf_pallet_protection_enabled": scf_pallet_protection_enabled,
+                "adc_ndc_pallet_protection_enabled": adc_ndc_pallet_protection_enabled,
                 "pk": address_file["versions"][0]["pk"],
-                "add_a_name_amount": 0,
+                "add_a_name_amount": add_a_name_amount,
                 "co_mail_facilities_pks": co_mail_facilities_pks,
             }
             for address_file in self._get_address_files(job_id)

@@ -37,7 +37,9 @@ class TestPalletLevel:
         test_ids = [d["id"] for d in raw_data]
 
     @pytest.mark.parametrize(
-        "local_files, bct_file_path, expected_results, test_id", test_cases, ids=test_ids
+        "local_files, bct_file_path, expected_results, test_id",
+        test_cases,
+        ids=test_ids,
     )
     def test_pallet_level(
         self,
@@ -47,11 +49,11 @@ class TestPalletLevel:
         bct_file_path: str,
         expected_results: dict,
         test_id: str,
-        request
+        request,
     ):
         file_path = str(Path(__file__).parent.parent / bct_file_path)
         uploaded_files = FileUploader.process_files(
-            sftp_client=sftp_client, local_files=local_files
+            sftp_client=sftp_client, dir="pallet_level", local_files=local_files
         )
         job_client.create_job(
             name=f"test_{test_id}", file_path=file_path, notes="automated_test"
@@ -78,6 +80,8 @@ class TestPalletLevel:
                         errors = process_report_file(file, expected_results[filename])
                         assert (
                             not errors
-                        ), f"Mismatches found in report {filename}:\n" + "\n".join(errors)
+                        ), f"Mismatches found in report {filename}:\n" + "\n".join(
+                            errors
+                        )
                     else:
-                        logging.info(f'Skipping validation {filename}...')
+                        logging.info(f"Skipping validation {filename}...")

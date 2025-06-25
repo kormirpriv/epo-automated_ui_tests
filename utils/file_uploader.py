@@ -27,11 +27,16 @@ class FileUploader:
     def upload_address_files(
         sftp_client: SFTPClient,
         local_files: list[str],
+        dir: str,
         remote_target_path: str = "/Input/",
     ) -> list[str]:
         uploaded_files = []
         local_dir = (
-            Path(__file__).resolve().parent.parent / "tests" / "data" / "address_files"
+            Path(__file__).resolve().parent.parent
+            / "tests"
+            / "data"
+            / "address_files"
+            / dir
         )
         for file in local_files:
             local_file_path = os.path.join(local_dir, file)
@@ -46,10 +51,13 @@ class FileUploader:
     def process_files(
         sftp_client: SFTPClient,
         local_files: list[str],
+        dir: str = "",
         max_wait: int = 300,
         check_in_error: bool = False,
     ):
-        uploaded_files = FileUploader.upload_address_files(sftp_client, local_files)
+        uploaded_files = FileUploader.upload_address_files(
+            sftp_client, local_files, dir
+        )
 
         error_files = []
         archive_files = []
