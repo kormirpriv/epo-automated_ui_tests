@@ -13,4 +13,11 @@ loggers:
   root:
     level: INFO
     handlers: [ console ]
-
+  tests:
+    level: INFO
+    handlers: [ console ]
+    propagate: False
+  utils:
+    level: INFO
+    handlers: [ console ]
+    propagate: False

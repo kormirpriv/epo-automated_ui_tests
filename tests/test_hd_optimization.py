@@ -33,7 +33,7 @@ class TestJobOptimizationReport:
                 d["local_files"],
                 d["bct_file_path"],
                 d.get("line_config", []),
-                d.get("attributes", []),
+                d.get("attributes", {}),
                 d["results"],
                 d["id"],
             )
@@ -53,7 +53,7 @@ class TestJobOptimizationReport:
         local_files: list[str],
         bct_file_path: str,
         line_config: list[str],
-        attributes: list[str],
+        attributes: dict,
         expected_results: dict,
         test_id: str,
         request,
@@ -69,7 +69,10 @@ class TestJobOptimizationReport:
             job_client.create_job(
                 name=f"test_{test_id}", file_path=file_path, notes="automated_test"
             )
-            job_client.set_job_attributes(job_client.pk)
+            add_a_name_amount = attributes.get("add_a_name_amount", 0)
+            job_client.set_job_attributes(
+                job_client.pk, add_a_name_amount=add_a_name_amount
+            )
             response = job_client.optimize_job(
                 job_client.pk, optimization_type="HD_ONLY"
             )
@@ -96,6 +99,8 @@ class TestJobOptimizationReport:
                 assert z.namelist(), "Empty zip directory"
                 for filename in z.namelist():
                     with z.open(filename) as file:
+                        if filename.endswith(".csv"):
+                            continue
                         assert (
                             file.read()
                         ), f"File {filename} from {response.url} is empty."

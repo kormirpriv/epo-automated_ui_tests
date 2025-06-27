@@ -29,7 +29,7 @@ class JobClient:
                     logging.info(
                         f"Attempt {attempt}: Creating job with file {file_path}"
                     )
-                    response = self.api.post("/jobs", files=files, data=data)
+                    response = self.api.post("jobs", files=files, data=data)
                     response.raise_for_status()
                     self.pk = response.json()
                     logging.info(f"Job created successfully: {self.pk}")
@@ -49,7 +49,7 @@ class JobClient:
 
     def get_job(self, job_id: str) -> dict:
         job_id = self.pk if self.pk else job_id
-        response = self.api.get(f"/jobs/{job_id}")
+        response = self.api.get(f"jobs/{job_id}")
         response.raise_for_status()
         data = response.json()
         return data
@@ -63,9 +63,10 @@ class JobClient:
     def set_job_attributes(
         self,
         job_id: str,
+        **kwargs
     ) -> dict:
-        attributes = self._prepare_attributes(job_id)
-        endpoint = f"/jobs/{job_id}/versions-metadata/set-attrs"
+        attributes = self._prepare_attributes(job_id, **kwargs)
+        endpoint = f"jobs/{job_id}/versions-metadata/set-attrs"
         response = self.api.post(endpoint, json=attributes)
         response.raise_for_status()
         logging.info(f"Job {job_id} set attributes: {attributes}")
@@ -73,7 +74,7 @@ class JobClient:
 
     def optimize_job(self, job_id: str, optimization_type: str) -> Response:
         payload = {"optimization_type": optimization_type}
-        return self.api.post(f"/jobs/{job_id}/schedule-optimization-job", json=payload)
+        return self.api.post(f"jobs/{job_id}/schedule-optimization-job", json=payload)
 
     def _get_co_mail_facilities(self) -> list[dict]:
         response = self.api.get("co-mail-facilities/slim")
@@ -119,7 +120,7 @@ class JobClient:
 
     def get_reports(self, job_id: str):
         try:
-            response = self.api.get(f"/jobs/{job_id}/reports")
+            response = self.api.get(f"jobs/{job_id}/reports")
             response.raise_for_status()
         except HTTPError as e:
             logging.error(
