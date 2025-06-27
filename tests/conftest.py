@@ -103,3 +103,46 @@ def configure_postage(api_client: APIClient, configuration: dict):
 def configure_lines(configuration: dict):
     with config_lines(configuration):
         yield
+
+
+@pytest.fixture(scope="session", autouse=True)
+def hd_configuration(configuration: dict):
+    auth_token_admin = auth_token(
+        configuration,
+        user=configuration.get("token_auth").get("admin_username"),
+        pswd=configuration.get("token_auth").get("admin_password"),
+    )
+    api_client = APIClient(base_url=configuration["api"]["url"], token=auth_token_admin)
+    response = api_client.get("configs/hd-config")
+    response.raise_for_status()
+    initial_hd_config = response.json()
+    hd_config = {
+        "use_dll_hd": configuration.get("postal_configuration")
+        .get("hd_configuration")
+        .get("use_dll_hd"),
+        "pallet_helper_added_percentage": configuration.get("postal_configuration")
+        .get("hd_configuration")
+        .get("5d_helper_capacity"),
+        "pallet_helper_ratio": configuration.get("postal_configuration")
+        .get("hd_configuration")
+        .get("5d_helper_ratio"),
+        "aan_saturation_ratio": configuration.get("postal_configuration")
+        .get("hd_configuration")
+        .get("aan_ratio"),
+        "aan_depth_hd": configuration.get("postal_configuration")
+        .get("hd_configuration")
+        .get("aan_depth_hd"),
+        "aan_depth_hd_plus": configuration.get("postal_configuration")
+        .get("hd_configuration")
+        .get("aan_depth_hd_plus"),
+    }
+
+    response = api_client.patch(endpoint="configs/hd-config", json=hd_config)
+    response.raise_for_status()
+    logging.info(f"Added HD configuration for tests - {hd_config}")
+    yield
+    response = api_client.patch(endpoint="configs/hd-config", json=initial_hd_config)
+    response.raise_for_status()
+    logging.info(
+        f"Restored previous HD configuration after tests - {initial_hd_config}"
+    )

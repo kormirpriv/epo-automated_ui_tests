@@ -14,4 +14,11 @@ sftp:
 postal_configuration:
   postage_pk: ${POSTAGE_PK}
   job_timeout: ${JOB_TIMEOUT}
+  hd_configuration:
+    5d_helper_ratio: ${FIVE_D_HELPER_RATIO}
+    5d_helper_capacity: ${FIVE_D_HELPER_CAPACITY}
+    aan_ratio: ${AAN_RATIO}
+    aan_depth_hd: ${AAN_DEPTH_HD}
+    aan_depth_hd_plus: ${AAN_DEPTH_HD_PLUS}
+    use_dll_hd: ${USE_DLL_HD}
 

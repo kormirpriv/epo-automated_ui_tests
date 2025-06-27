@@ -117,3 +117,4 @@ class TestJobOptimizationReport:
                         ), f"Mismatches found in report {filename}:\n" + "\n".join(
                             errors
                         )
+

@@ -46,6 +46,13 @@ jobs:
           POSTAGE_PK: ${{vars.POSTAGE_PK}}
           JOB_TIMEOUT: ${{vars.JOB_TIMEOUT}}
 
+          FIVE_D_HELPER_RATIO: ${{vars.FIVE_D_HELPER_RATIO}}
+          FIVE_D_HELPER_CAPACITY: ${{vars.FIVE_D_HELPER_CAPACITY}}
+          AAN_RATIO: ${{vars.AAN_RATIO}}
+          AAN_DEPTH_HD: ${{vars.AAN_DEPTH_HD}}
+          AAN_DEPTH_HD_PLUS: ${{vars.AAN_DEPTH_HD_PLUS}}
+          USE_DLL_HD: ${{vars.USE_DLL_HD}}
+
         run: |
           envsubst < env/config_template.yaml > env/config.yaml
           sync
