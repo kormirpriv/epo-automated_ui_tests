@@ -89,7 +89,7 @@
                     },
                     "cr_hd_plus": {
                         "before_hd": 0,
-                        "after_hd": 324
+                        "after_hd": 300
                     }
                 }
             },
@@ -97,11 +97,11 @@
             "summary": "Summary Split - test_add_a_name_299_pieces.xlsx",
             "locations": {
                 "test_add_a_name_299_27006.csv": {
-                    "HD_plus": 324
+                    "HD_plus": 300
                 }
             }
         },
-         "attributes": {"add_a_name_amount":  100},
+         "attributes": {"add_a_name_amount":  25},
         "line_config": [
             {
                 "name": "York_HD",

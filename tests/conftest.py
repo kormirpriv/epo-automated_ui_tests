@@ -135,6 +135,24 @@ def hd_configuration(configuration: dict):
         "aan_depth_hd_plus": configuration.get("postal_configuration")
         .get("hd_configuration")
         .get("aan_depth_hd_plus"),
+        "enable_hd_logs": configuration["postal_configuration"]["hd_configuration"][
+            "enable_hd_logs"
+        ],
+        "scheduled_min_std": configuration["postal_configuration"]["hd_configuration"][
+            "scheduled_min_std"
+        ],
+        "scheduled_min_per": configuration["postal_configuration"]["hd_configuration"][
+            "scheduled_min_per"
+        ],
+        "unscheduled_min_per": configuration["postal_configuration"][
+            "hd_configuration"
+        ]["unscheduled_min_per"],
+        "unscheduled_min_std": configuration["postal_configuration"][
+            "hd_configuration"
+        ]["unscheduled_min_std"],
+        "max_pieces": configuration["postal_configuration"]["hd_configuration"][
+            "max_pieces"
+        ],
     }
 
     response = api_client.patch(endpoint="configs/hd-config", json=hd_config)

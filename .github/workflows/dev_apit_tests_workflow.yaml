@@ -52,6 +52,12 @@ jobs:
           AAN_DEPTH_HD: ${{vars.AAN_DEPTH_HD}}
           AAN_DEPTH_HD_PLUS: ${{vars.AAN_DEPTH_HD_PLUS}}
           USE_DLL_HD: ${{vars.USE_DLL_HD}}
+          USE_HD_LOGS: ${{vars.USE_HD_LOGS}}
+          SCHEDULED_MIN_STD: ${{vars.SCHEDULED_MIN_STD}}
+          SCHEDULED_MIN_PER: ${{vars.SCHEDULED_MIN_PER}}
+          UNSCHEDULED_MIN_PER: ${{vars.UNSCHEDULED_MIN_PER}}
+          UNSCHEDULED_MIN_STD: ${{vars.UNSCHEDULED_MIN_STD}}
+          MAX_PIECES: ${{vars.MAX_PIECES}}
 
 
 
