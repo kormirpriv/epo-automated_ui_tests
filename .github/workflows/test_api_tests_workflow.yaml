@@ -1,4 +1,4 @@
-name: Postal API tests - Development
+name: Postal API tests - Testing
 
 on:
   schedule:
