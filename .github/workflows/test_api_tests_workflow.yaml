@@ -1,38 +1,27 @@
-name: Postal API tests - Testing
+name: Postal API tests - Development
 
 on:
   schedule:
     - cron: "0 3 * * 1-5"
   workflow_dispatch:
-    inputs:
-      level:
-        description: "Select test level to run"
-        required: false
-        default: "all"
-        type: choice
-        options:
-          - all
-          - pallet_level
-          - presort_level
-          - hd_aan
 
 jobs:
-  Tests_Pallet_Level:
-    name: Pallet level tests - Development environment
-    if: github.event_name == 'schedule' || github.event.inputs.level == 'pallet_level' || github.event.inputs.level == 'all'
+  Tests:
+    name: Optimization job tests - Development environment
     runs-on: self-hosted
-    environment: ${{ inputs.environment || 'testing' }}
+    environment: ${{inputs.environment || 'development'}}
     steps:
       - name: Check out repository code
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event_name == 'schedule' && 'testing' || github.ref_name }}
+           ref: ${{ github.event_name == 'schedule' && 'testing' || github.ref_name }}
       - name: Install Poetry
         run: |
           pipx install poetry==1.8.3
           echo "$HOME/.local/bin" >> $GITHUB_PATH
       - name: Set up Python
         uses: actions/setup-python@v5
+        id: setup-python
         with:
           python-version-file: pyproject.toml
           cache: poetry
@@ -40,144 +29,41 @@ jobs:
         run: poetry install
       - name: Set config
         env:
-          ROPC_ADMIN_SPN_PASSWORD: ${{ secrets.ROPC_ADMIN_SPN_PASSWORD }}
-          ROPC_ADMIN_SPN_USER_NAME: ${{ vars.ROPC_ADMIN_SPN_USER_NAME }}
-          ROPC_SPN_CLIENT_ID: ${{ vars.ROPC_SPN_CLIENT_ID }}
-          ROPC_SPN_URL: ${{ vars.ROPC_SPN_URL }}
-          ROPC_SPN_SCOPE: ${{ vars.ROPC_SPN_SCOPE }}
-          USER_MANAGER_URL: ${{ vars.USER_MANAGER_URL }}
-          SFTP_HOST: ${{ vars.SFTP_HOST }}
-          SFTP_USER: ${{ vars.SFTP_USER }}
-          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
-          API_BASE_URL: ${{ vars.API_BASE_URL }}
-          POSTAGE_PK: ${{ vars.POSTAGE_PK }}
-          JOB_TIMEOUT: ${{ vars.JOB_TIMEOUT }}
-          FIVE_D_HELPER_RATIO: ${{ vars.FIVE_D_HELPER_RATIO }}
-          FIVE_D_HELPER_CAPACITY: ${{ vars.FIVE_D_HELPER_CAPACITY }}
-          AAN_RATIO: ${{ vars.AAN_RATIO }}
-          AAN_DEPTH_HD: ${{ vars.AAN_DEPTH_HD }}
-          AAN_DEPTH_HD_PLUS: ${{ vars.AAN_DEPTH_HD_PLUS }}
-          USE_DLL_HD: ${{ vars.USE_DLL_HD }}
-          USE_HD_LOGS: ${{ vars.USE_HD_LOGS }}
-          SCHEDULED_MIN_STD: ${{ vars.SCHEDULED_MIN_STD }}
-          SCHEDULED_MIN_PER: ${{ vars.SCHEDULED_MIN_PER }}
-          UNSCHEDULED_MIN_PER: ${{ vars.UNSCHEDULED_MIN_PER }}
-          UNSCHEDULED_MIN_STD: ${{ vars.UNSCHEDULED_MIN_STD }}
-          MAX_PIECES: ${{ vars.MAX_PIECES }}
-        run: |
-          envsubst < env/config_template.yaml > env/config.yaml
-          sync
-          cat env/config.yaml
-      - name: Run API tests
-        run: |
-          poetry run pytest -v tests/test_pallet_level.py
+          ROPC_ADMIN_SPN_PASSWORD: ${{secrets.ROPC_ADMIN_SPN_PASSWORD}}
+          ROPC_ADMIN_SPN_USER_NAME: ${{vars.ROPC_ADMIN_SPN_USER_NAME}}
+          ROPC_SPN_CLIENT_ID: ${{vars.ROPC_SPN_CLIENT_ID}}
+          ROPC_SPN_URL: ${{vars.ROPC_SPN_URL}}
+          ROPC_SPN_SCOPE: ${{vars.ROPC_SPN_SCOPE}}
+          USER_MANAGER_URL: ${{vars.USER_MANAGER_URL}}
 
-  Tests_Presort_Level:
-    name: Presort level tests - Development environment
-    if: github.event_name == 'schedule' || github.event.inputs.level == 'presort_level' || github.event.inputs.level == 'all'
-    runs-on: self-hosted
-    environment: ${{ inputs.environment || 'testing' }}
-    steps:
-      - name: Check out repository code
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event_name == 'schedule' && 'testing' || github.ref_name }}
-      - name: Install Poetry
-        run: |
-          pipx install poetry==1.8.3
-          echo "$HOME/.local/bin" >> $GITHUB_PATH
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version-file: pyproject.toml
-          cache: poetry
-      - name: Configure dependencies
-        run: poetry install
-      - name: Set config
-        env:
-          ROPC_ADMIN_SPN_PASSWORD: ${{ secrets.ROPC_ADMIN_SPN_PASSWORD }}
-          ROPC_ADMIN_SPN_USER_NAME: ${{ vars.ROPC_ADMIN_SPN_USER_NAME }}
-          ROPC_SPN_CLIENT_ID: ${{ vars.ROPC_SPN_CLIENT_ID }}
-          ROPC_SPN_URL: ${{ vars.ROPC_SPN_URL }}
-          ROPC_SPN_SCOPE: ${{ vars.ROPC_SPN_SCOPE }}
-          USER_MANAGER_URL: ${{ vars.USER_MANAGER_URL }}
-          SFTP_HOST: ${{ vars.SFTP_HOST }}
-          SFTP_USER: ${{ vars.SFTP_USER }}
-          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
-          API_BASE_URL: ${{ vars.API_BASE_URL }}
-          POSTAGE_PK: ${{ vars.POSTAGE_PK }}
-          JOB_TIMEOUT: ${{ vars.JOB_TIMEOUT }}
-          FIVE_D_HELPER_RATIO: ${{ vars.FIVE_D_HELPER_RATIO }}
-          FIVE_D_HELPER_CAPACITY: ${{ vars.FIVE_D_HELPER_CAPACITY }}
-          AAN_RATIO: ${{ vars.AAN_RATIO }}
-          AAN_DEPTH_HD: ${{ vars.AAN_DEPTH_HD }}
-          AAN_DEPTH_HD_PLUS: ${{ vars.AAN_DEPTH_HD_PLUS }}
-          USE_DLL_HD: ${{ vars.USE_DLL_HD }}
-          USE_HD_LOGS: ${{ vars.USE_HD_LOGS }}
-          SCHEDULED_MIN_STD: ${{ vars.SCHEDULED_MIN_STD }}
-          SCHEDULED_MIN_PER: ${{ vars.SCHEDULED_MIN_PER }}
-          UNSCHEDULED_MIN_PER: ${{ vars.UNSCHEDULED_MIN_PER }}
-          UNSCHEDULED_MIN_STD: ${{ vars.UNSCHEDULED_MIN_STD }}
-          MAX_PIECES: ${{ vars.MAX_PIECES }}
-        run: |
-          envsubst < env/config_template.yaml > env/config.yaml
-          sync
-          cat env/config.yaml
-      - name: Run API tests
-        run: |
-          poetry run pytest -v tests/test_presort_level.py
+          SFTP_HOST: ${{vars.SFTP_HOST}}
+          SFTP_USER: ${{vars.SFTP_USER}}
+          SFTP_PASSWORD: ${{secrets.SFTP_PASSWORD}}
 
-  Tests_HD_AAN:
-    name: HD and AAN tests - Development environment
-    if: github.event_name == 'schedule' || github.event.inputs.level == 'hd_aan' || github.event.inputs.level == 'all'
-    runs-on: self-hosted
-    environment: ${{ inputs.environment || 'testing' }}
-    steps:
-      - name: Check out repository code
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event_name == 'schedule' && 'testing' || github.ref_name }}
-      - name: Install Poetry
-        run: |
-          pipx install poetry==1.8.3
-          echo "$HOME/.local/bin" >> $GITHUB_PATH
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version-file: pyproject.toml
-          cache: poetry
-      - name: Configure dependencies
-        run: poetry install
-      - name: Set config
-        env:
-          ROPC_ADMIN_SPN_PASSWORD: ${{ secrets.ROPC_ADMIN_SPN_PASSWORD }}
-          ROPC_ADMIN_SPN_USER_NAME: ${{ vars.ROPC_ADMIN_SPN_USER_NAME }}
-          ROPC_SPN_CLIENT_ID: ${{ vars.ROPC_SPN_CLIENT_ID }}
-          ROPC_SPN_URL: ${{ vars.ROPC_SPN_URL }}
-          ROPC_SPN_SCOPE: ${{ vars.ROPC_SPN_SCOPE }}
-          USER_MANAGER_URL: ${{ vars.USER_MANAGER_URL }}
-          SFTP_HOST: ${{ vars.SFTP_HOST }}
-          SFTP_USER: ${{ vars.SFTP_USER }}
-          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
-          API_BASE_URL: ${{ vars.API_BASE_URL }}
-          POSTAGE_PK: ${{ vars.POSTAGE_PK }}
-          JOB_TIMEOUT: ${{ vars.JOB_TIMEOUT }}
-          FIVE_D_HELPER_RATIO: ${{ vars.FIVE_D_HELPER_RATIO }}
-          FIVE_D_HELPER_CAPACITY: ${{ vars.FIVE_D_HELPER_CAPACITY }}
-          AAN_RATIO: ${{ vars.AAN_RATIO }}
-          AAN_DEPTH_HD: ${{ vars.AAN_DEPTH_HD }}
-          AAN_DEPTH_HD_PLUS: ${{ vars.AAN_DEPTH_HD_PLUS }}
-          USE_DLL_HD: ${{ vars.USE_DLL_HD }}
-          USE_HD_LOGS: ${{ vars.USE_HD_LOGS }}
-          SCHEDULED_MIN_STD: ${{ vars.SCHEDULED_MIN_STD }}
-          SCHEDULED_MIN_PER: ${{ vars.SCHEDULED_MIN_PER }}
-          UNSCHEDULED_MIN_PER: ${{ vars.UNSCHEDULED_MIN_PER }}
-          UNSCHEDULED_MIN_STD: ${{ vars.UNSCHEDULED_MIN_STD }}
-          MAX_PIECES: ${{ vars.MAX_PIECES }}
+          API_BASE_URL: ${{vars.API_BASE_URL}}
+
+          POSTAGE_PK: ${{vars.POSTAGE_PK}}
+          JOB_TIMEOUT: ${{vars.JOB_TIMEOUT}}
+
+          FIVE_D_HELPER_RATIO: ${{vars.FIVE_D_HELPER_RATIO}}
+          FIVE_D_HELPER_CAPACITY: ${{vars.FIVE_D_HELPER_CAPACITY}}
+          AAN_RATIO: ${{vars.AAN_RATIO}}
+          AAN_DEPTH_HD: ${{vars.AAN_DEPTH_HD}}
+          AAN_DEPTH_HD_PLUS: ${{vars.AAN_DEPTH_HD_PLUS}}
+          USE_DLL_HD: ${{vars.USE_DLL_HD}}
+          USE_HD_LOGS: ${{vars.USE_HD_LOGS}}
+          SCHEDULED_MIN_STD: ${{vars.SCHEDULED_MIN_STD}}
+          SCHEDULED_MIN_PER: ${{vars.SCHEDULED_MIN_PER}}
+          UNSCHEDULED_MIN_PER: ${{vars.UNSCHEDULED_MIN_PER}}
+          UNSCHEDULED_MIN_STD: ${{vars.UNSCHEDULED_MIN_STD}}
+          MAX_PIECES: ${{vars.MAX_PIECES}}
+
+
+
         run: |
           envsubst < env/config_template.yaml > env/config.yaml
           sync
           cat env/config.yaml
       - name: Run API tests
         run: |
-          poetry run pytest -v tests/test_hd_optimization.py
+          poetry run pytest -v tests/
