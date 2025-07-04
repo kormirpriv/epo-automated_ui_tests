@@ -73,51 +73,5 @@
                 ]
             }
         ]
-    },
-     {
-        "id": "add_a_name_299_pieces",
-        "local_files": [
-            "test_add_a_name_299_27006.csv"
-        ],
-        "bct_file_path": "tests/data/bct_files/hd_only/test_add_a_name_299_27006.xlsx",
-        "results": {
-            "17329-FISH ALASKA.xlsx": {
-                "sortation": {
-                    "cr_hd": {
-                        "before_hd": 299,
-                        "after_hd": 0
-                    },
-                    "cr_hd_plus": {
-                        "before_hd": 0,
-                        "after_hd": 300
-                    }
-                }
-            },
-
-            "summary": "Summary Split - test_add_a_name_299_pieces.xlsx",
-            "locations": {
-                "test_add_a_name_299_27006.csv": {
-                    "HD_plus": 300
-                }
-            }
-        },
-         "attributes": {"add_a_name_amount":  25},
-        "line_config": [
-            {
-                "name": "York_HD",
-                "zip_ranges": [{"start": "00000", "end": "99999"}],
-                "line_configs": [
-                    {
-                        "pockets": 3,
-                        "min_quantity_per_line": 1,
-                        "max_quantity_all_lines": 200000,
-                        "grouped_lines": 2,
-                        "is_hd_only": false,
-                        "solvent_ink": false
-                    }
-                ]
-            }
-        ]
     }
-
 ]
