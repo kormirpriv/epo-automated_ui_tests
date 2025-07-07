@@ -7,9 +7,9 @@ on:
 
 jobs:
   Tests:
-    name: Optimization job tests - Development environment
+    name: Optimization job tests - Testing environment
     runs-on: self-hosted
-    environment: ${{inputs.environment || 'development'}}
+    environment: ${{inputs.environment || 'testing'}}
     steps:
       - name: Check out repository code
         uses: actions/checkout@v4
