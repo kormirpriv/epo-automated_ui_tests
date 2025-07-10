@@ -1,11 +1,11 @@
-import logging
+from logging import getLogger
 import os
 import time
 from pathlib import Path
 
 from utils.sftp_client import SFTPClient
 
-logger = logging.getLogger(__name__)
+logger = getLogger(__name__)
 
 
 class FileUploader:
@@ -14,8 +14,9 @@ class FileUploader:
     def file_exists(
         sftp_client: SFTPClient, remote_directory: str, remote_filename: str
     ):
+        remote_stem = Path(remote_filename).stem
         for f in sftp_client.list_dir(remote_directory):
-            if remote_filename.split(".")[0] in f.split("-")[0]:
+            if remote_stem in f.split("-")[0]:
                 return True, f
         return False, ""
 
@@ -23,7 +24,7 @@ class FileUploader:
     def upload_address_files(
         sftp_client: SFTPClient,
         local_files: list[str],
-        dir: str,
+        local_dir: str,
         remote_target_path: str = "/Input/",
     ) -> list[str]:
         uploaded_files = []
@@ -32,12 +33,42 @@ class FileUploader:
             / "tests"
             / "data"
             / "address_files"
-            / dir
+            / local_dir
         )
         for file in local_files:
             local_file_path = os.path.join(local_dir, file)
             if os.path.isfile(local_file_path):
                 remote_target = os.path.join(remote_target_path, file)
+                logger.info(
+                    f"Starting upload files from: {local_file_path} to: {remote_target}."
+                )
+                sftp_client.upload_file(local_file_path, remote_target)
+                uploaded_files.append(file)
+
+        return uploaded_files
+
+    @staticmethod
+    def upload_append_files(
+        sftp_client: SFTPClient,
+        local_files: list[str],
+        local_dir: str,
+        remote_target_path: str = "/Input/",
+    ) -> list[str]:
+        uploaded_files = []
+        local_dir = (
+            Path(__file__).resolve().parent.parent
+            / "tests"
+            / "data"
+            / "append_files"
+            / local_dir
+        )
+        for file in local_files:
+            local_file_path = os.path.join(local_dir, file)
+            if os.path.isfile(local_file_path):
+                remote_target = os.path.join(remote_target_path, file)
+                logger.info(
+                    f"Starting upload files from: {local_file_path} to: {remote_target}."
+                )
                 sftp_client.upload_file(local_file_path, remote_target)
                 uploaded_files.append(file)
 
@@ -84,18 +115,26 @@ class FileUploader:
         dir: str = "",
         max_wait: int = 300,
         check_in_error: bool = False,
-        base_path: str = ".",
+        base_path_sftp: str = ".",
     ):
-        base_path = base_path.rstrip("/")
-        archive_dir = f"{base_path}/Archive/"
-        error_dir = f"{base_path}/Error/"
-        input_dir = f"{base_path}/Input/"
-
-        uploaded_files = FileUploader.upload_address_files(
-            sftp_client=sftp_client,
-            local_files=local_files,
-            dir=dir,
-            remote_target_path=input_dir,
+        base_path_sftp = base_path_sftp.rstrip("/")
+        archive_dir = f"{base_path_sftp}/Archive/"
+        error_dir = f"{base_path_sftp}/Error/"
+        input_dir = f"{base_path_sftp}/Input/"
+        uploaded_files = (
+            FileUploader.upload_address_files(
+                sftp_client=sftp_client,
+                local_files=local_files,
+                local_dir=dir,
+                remote_target_path=input_dir,
+            )
+            if base_path_sftp == "."
+            else FileUploader.upload_append_files(
+                sftp_client=sftp_client,
+                local_files=local_files,
+                local_dir=dir,
+                remote_target_path=input_dir,
+            )
         )
 
         archive_files = []

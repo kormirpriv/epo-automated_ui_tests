@@ -12,6 +12,8 @@ from pathlib import Path
 
 from utils.api_client import APIClient
 from utils.auth import auth_token
+from utils.file_downloader import FileDownloader
+from utils.file_uploader import FileUploader
 from utils.job_client import JobClient
 from utils.report_saver import save_reports
 from utils.sftp_client import SFTPClient
@@ -164,3 +166,31 @@ def hd_configuration(configuration: dict):
     logging.info(
         f"Restored previous HD configuration after tests - {initial_hd_config}"
     )
+
+
+@pytest.fixture()
+def append_file_configuration(sftp_client: SFTPClient):
+    files = sftp_client.list_dir_sorted_by_date(path="./Add-A-Name/Archive")
+    if not files:
+        pytest.skip("No files found in ./Add-A-Name/Archive on SFTP.")
+    latest_file = files[0]
+    file = FileDownloader.download_archive_append_files(
+        sftp_client=sftp_client, remote_files=[latest_file]
+    )[0]
+    yield
+    logger.info("Starting cleanup - uploading and deleting file.")
+    FileUploader.process_files(
+        sftp_client=sftp_client,
+        local_files=[file],
+        dir="archive",
+        base_path_sftp="./Add-A-Name",
+    )
+    logger.info(f"Append file {file} restore on sftp server")
+    local_target_path = (
+        Path(__file__).resolve().parent / "data" / "append_files" / "archive" / file
+    )
+    if local_target_path.exists():
+        local_target_path.unlink()
+        logger.info(f"File {file} removed from ./append_files/archive/.")
+    else:
+        logger.warning(f"File {file} not found at {local_target_path}")

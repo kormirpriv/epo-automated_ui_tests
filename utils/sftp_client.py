@@ -2,6 +2,8 @@ import logging
 import time
 from functools import wraps
 import paramiko
+import io
+import csv
 
 logger = logging.getLogger(__name__)
 
@@ -61,6 +63,16 @@ class SFTPClient:
     @retry()
     def list_dir(self, path):
         return self.sftp.listdir(path)
+
+    @retry()
+    def list_dir_sorted_by_date(self, path: str, reverse: bool = True) -> list[str]:
+        files = self.sftp.listdir_attr(path)
+        sorted_files = sorted(files, key=lambda f: f.st_mtime, reverse=reverse)
+        return [f.filename for f in sorted_files]
+
+    @retry()
+    def open(self, remote_path: str, mode: str = "r"):
+        return self.sftp.open(remote_path, mode)
 
     @retry()
     def upload_file(self, local_path, remote_path):

@@ -60,15 +60,13 @@ class JobClient:
         self.status = status
         return self.status
 
-    def set_job_attributes(
-        self,
-        job_id: str,
-        **kwargs
-    ) -> dict:
+    def set_job_attributes(self, job_id: str, **kwargs) -> dict:
         attributes = self._prepare_attributes(job_id, **kwargs)
         endpoint = f"jobs/{job_id}/versions-metadata/set-attrs"
         response = self.api.post(endpoint, json=attributes)
-        response.raise_for_status()
+        if response.status_code != 200:
+            logging.error(f"Set attributes failed: {response.text}")
+            response.raise_for_status()
         logging.info(f"Job {job_id} set attributes: {attributes}")
         return response.json()
 

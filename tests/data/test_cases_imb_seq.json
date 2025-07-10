@@ -1,0 +1,51 @@
+[
+      {
+        "id": "imb_seq",
+        "local_files": [
+            "24MXD04_AMELEGR1_60369_zip5_all.csv"
+        ],
+        "bct_file_path": "tests/data/bct_files/imb_seq/bct_220_scf.xlsx",
+        "results": {
+            "15131-Aviation Safety.xlsx": {
+                "sortation": {
+                    "cr_basic": {
+                        "before_non_hd": 220,
+                        "after_non_hd": 220,
+                        "before_hd": 0,
+                        "after_hd": 0
+                    },
+                    "cr_hd": {
+                        "before_hd": 0,
+                        "after_hd": 0,
+                        "before_non_hd": 0,
+                        "after_non_hd": 0
+                    }
+                }
+            },
+
+            "summary": "Summary Split - test_imb_seq.xlsx",
+            "locations": {
+                "24MXD04_AMELEGR1_60369_zip5_all.csv": {
+                    "CR": 220
+                }
+            }
+        },
+         "attributes": {"imb_seq":  100},
+        "line_config": [
+            {
+                "name": "York_HD",
+                "zip_ranges": [{"start": "00000", "end": "99999"}],
+                "line_configs": [
+                    {
+                        "pockets": 3,
+                        "min_quantity_per_line": 1,
+                        "max_quantity_all_lines": 200000,
+                        "grouped_lines": 2,
+                        "is_hd_only": false,
+                        "solvent_ink": false
+                    }
+                ]
+            }
+        ]
+    }
+]
