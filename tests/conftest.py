@@ -13,6 +13,7 @@ from pathlib import Path
 from utils.api_client import APIClient
 from utils.auth import auth_token
 from utils.file_downloader import FileDownloader
+from utils.file_generators import generate_append_version_excel
 from utils.file_uploader import FileUploader
 from utils.job_client import JobClient
 from utils.report_saver import save_reports
@@ -182,7 +183,11 @@ def append_file_configuration(sftp_client: SFTPClient):
     FileUploader.process_files(
         sftp_client=sftp_client,
         local_files=[file],
-        dir="archive",
+        dir=Path(__file__).resolve().parent.parent
+        / "tests"
+        / "data"
+        / "append_files"
+        / "archive",
         base_path_sftp="./Add-A-Name",
     )
     logger.info(f"Append file {file} restore on sftp server")
@@ -194,3 +199,22 @@ def append_file_configuration(sftp_client: SFTPClient):
         logger.info(f"File {file} removed from ./append_files/archive/.")
     else:
         logger.warning(f"File {file} not found at {local_target_path}")
+
+
+@pytest.fixture()
+def append_file_factory(tmp_path: Path, append_file_configuration) -> Path:
+    created_files = []
+
+    def _create(version_id: str, imb_seq: int, rows: int = 1):
+        file_name = generate_append_version_excel(
+            version_id=version_id, imb_seq=imb_seq, rows=rows, output_dir=tmp_path
+        )
+        file_path = tmp_path / file_name
+        created_files.append(file_path)
+        return file_path
+
+    yield _create
+
+    for file_path in created_files:
+        if file_path.exists():
+            file_path.unlink()

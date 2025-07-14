@@ -58,10 +58,18 @@ class TestJobOptimizationAddANameReport:
         test_id: str,
         request,
         configuration: dict,
+        append_file_factory,
     ):
 
         with config_lines(configuration, config_dict=line_config):
             file_path = str(Path(__file__).parent.parent / bct_file_path)
+            append_file_path = append_file_factory("FAK001", 1000)
+            FileUploader.process_files(
+                sftp_client,
+                dir=append_file_path.parent,
+                base_path_sftp="./Add-A-Name",
+                local_files=[append_file_path.name],
+            )
             FileUploader.process_files(
                 sftp_client=sftp_client, dir="add_a_name", local_files=local_files
             )
@@ -116,3 +124,69 @@ class TestJobOptimizationAddANameReport:
                         ), f"Mismatches found in report {filename}:\n" + "\n".join(
                             errors
                         )
+
+    def test_aan_wrong_version_id(
+        self,
+        job_client: JobClient,
+        sftp_client: SFTPClient,
+        configuration: dict,
+        append_file_factory,
+    ):
+        IMB_SEQ_START = 100
+        test_id = "test_aan_wrong_version_id"
+        logger.info(f"Running test: {test_id}")
+        line_config = {
+            "name": "York_HD",
+            "zip_ranges": [{"start": "00000", "end": "99999"}],
+            "line_configs": [
+                {
+                    "pockets": 3,
+                    "min_quantity_per_line": 1,
+                    "max_quantity_all_lines": 200000,
+                    "grouped_lines": 2,
+                    "is_hd_only": False,
+                    "solvent_ink": False,
+                }
+            ],
+        }
+        with config_lines(configuration, config_dict=[line_config]):
+            # Prepare files
+            file_path = (
+                Path(__file__).parent.parent
+                / "tests"
+                / "data"
+                / "bct_files"
+                / "add_a_name"
+                / "test_add_a_name_100_27006.xlsx"
+            )
+            append_file_path = append_file_factory("wrong_id", IMB_SEQ_START)
+
+            FileUploader.process_files(
+                sftp_client,
+                dir=append_file_path.parent,
+                base_path_sftp="./Add-A-Name",
+                local_files=[append_file_path.name],
+            )
+            FileUploader.process_files(
+                sftp_client,
+                dir="add_a_name",
+                local_files=["test_add_a_name_100_27006.csv"],
+            )
+            # Create and configure job
+            job_client.create_job(
+                name=f"test_{test_id}", file_path=str(file_path), notes="automated_test"
+            )
+            job_client.set_job_attributes(
+                job_client.pk, add_a_name_amount=25, scheduled=True
+            )
+
+            # Optimize job
+            response = job_client.optimize_job(job_client.pk, optimization_type="FULL")
+            assert (
+                response.status_code == 400
+            ), f"Unexpected status from {response.url} - {response.text}"
+
+            assert (
+                "there is no version in the append file"
+                in response.json()["message"].lower()
+            ), f"Unexpected error message: {response.json()}"
