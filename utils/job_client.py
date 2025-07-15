@@ -54,6 +54,11 @@ class JobClient:
         data = response.json()
         return data
 
+    def delete(self):
+        response = self.api.delete(f"jobs/{self.pk}/draft")
+        response.raise_for_status()
+        logging.info(f"Removed draft job: {self.pk}")
+
     def get_job_status(self, job_id=None) -> str:
         job_id = self.pk if self.pk else job_id
         status = self.get_job(job_id).get("status")

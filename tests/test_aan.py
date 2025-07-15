@@ -182,11 +182,16 @@ class TestJobOptimizationAddANameReport:
 
             # Optimize job
             response = job_client.optimize_job(job_client.pk, optimization_type="FULL")
-            assert (
-                response.status_code == 400
-            ), f"Unexpected status from {response.url} - {response.text}"
+            try:
+                assert (
+                    response.status_code == 400
+                ), f"Unexpected status from {response.url} - {response.text}"
 
-            assert (
-                "there is no version in the append file"
-                in response.json()["message"].lower()
-            ), f"Unexpected error message: {response.json()}"
+                assert (
+                    "there is no version in the append file"
+                    in response.json()["message"].lower()
+                ), f"Unexpected error message: {response.json()}"
+            # Remove draft job after test
+            finally:
+                job_client.delete()
+

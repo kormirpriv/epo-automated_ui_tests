@@ -186,8 +186,3 @@ class TestJobOptimizationImbSeq:
             assert (
                 response.status_code == 200
             ), f"Unexpected status from {response.url} - {response.text}"
-
-            # assert (
-            #     "there is no version in the append file"
-            #     in response.json()["message"].lower()
-            # ), f"Unexpected error message: {response.json()}"
