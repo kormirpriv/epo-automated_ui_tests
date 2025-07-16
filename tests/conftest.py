@@ -172,9 +172,10 @@ def hd_configuration(configuration: dict):
 @pytest.fixture()
 def append_file_configuration(sftp_client: SFTPClient):
     files = sftp_client.list_dir_sorted_by_date(path="./Add-A-Name/Archive")
-    if not files:
+    xlsx_files = [f for f in files if f.lower().endswith(".xlsx")]
+    if not xlsx_files:
         pytest.skip("No files found in ./Add-A-Name/Archive on SFTP.")
-    latest_file = files[0]
+    latest_file = xlsx_files[0]
     file = FileDownloader.download_archive_append_files(
         sftp_client=sftp_client, remote_files=[latest_file]
     )[0]
