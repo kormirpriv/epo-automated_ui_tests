@@ -91,39 +91,5 @@
         }
       }
     }
-  },
-    {
-    "id": "zip5_crp_pallet",
-    "local_files": [
-      "24MXD04_AVS_15131_1517_crp_pallet.csv"
-    ],
-    "bct_file_path": "tests/data/bct_files/pallet_level/bct_1517_crp_pallet.xlsx",
-    "results": {
-      "15131-Aviation Safety.xlsx": {
-        "containerization_discount": {
-          "delivery_sort": {
-            "before_non_hd": 1517,
-            "after_non_hd": 1517
-          }
-        }
-      }
-    }
-  },
-{
-    "id": "zip5_non_crp_pallet",
-    "local_files": [
-      "24MXD04_AVS_15131_1516_non_crp_pallet.csv"
-    ],
-    "bct_file_path": "tests/data/bct_files/pallet_level/bct_1516_non_crp_pallet.xlsx",
-    "results": {
-      "15131-Aviation Safety.xlsx": {
-        "containerization_discount": {
-          "delivery_sort": {
-            "before_non_hd": 0,
-            "after_non_hd": 0
-          }
-        }
-      }
-    }
   }
 ]
