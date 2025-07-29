@@ -28,20 +28,17 @@ class FileUploader:
         remote_target_path: str = "/Input/",
     ) -> list[str]:
         uploaded_files = []
-        local_dir = (
-            Path(__file__).resolve().parent.parent
-            / "tests"
-            / "data"
-            / "address_files"
-            / local_dir
-        )
+
         for file in local_files:
-            local_file_path = os.path.join(local_dir, file)
+            local_file_path = (
+                Path(file) if os.path.isabs(file) else Path(local_dir) / file
+            )
             if os.path.isfile(local_file_path):
                 remote_target = os.path.join(remote_target_path, file)
                 logger.info(
                     f"Starting upload files from: {local_file_path} to: {remote_target}."
                 )
+
                 sftp_client.upload_file(local_file_path, remote_target)
                 uploaded_files.append(file)
 
@@ -124,6 +121,7 @@ class FileUploader:
         archive_dir = f"{base_path_sftp}/Archive/"
         error_dir = f"{base_path_sftp}/Error/"
         input_dir = f"{base_path_sftp}/Input/"
+
         uploaded_files = (
             FileUploader.upload_address_files(
                 sftp_client=sftp_client,
@@ -143,22 +141,24 @@ class FileUploader:
         archive_files = []
         error_files = []
 
-        for file in uploaded_files:
-            logger.info(msg=f"Processing {file}")
+        if "generated" not in str(dir):
 
-            archive_file, error_file = FileUploader.wait_for_file_status(
-                sftp_client=sftp_client,
-                file=file,
-                archive_dir=archive_dir,
-                error_dir=error_dir,
-                input_dir=input_dir,
-                max_wait=max_wait,
-                check_in_error=check_in_error,
-            )
+            for file in uploaded_files:
+                logger.info(msg=f"Processing {file}")
 
-            if archive_file:
-                archive_files.append(archive_file)
-            elif error_file:
-                error_files.append(error_file)
+                archive_file, error_file = FileUploader.wait_for_file_status(
+                    sftp_client=sftp_client,
+                    file=file,
+                    archive_dir=archive_dir,
+                    error_dir=error_dir,
+                    input_dir=input_dir,
+                    max_wait=max_wait,
+                    check_in_error=check_in_error,
+                )
+
+                if archive_file:
+                    archive_files.append(archive_file)
+                elif error_file:
+                    error_files.append(error_file)
 
         return archive_files, error_files, uploaded_files

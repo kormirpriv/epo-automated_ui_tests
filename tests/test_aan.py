@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 
+from tests.conftest import mapping_file_factory
 from utils.file_uploader import FileUploader
 from utils.job_client import JobClient
 from utils.line_configuration import config_lines
@@ -59,6 +60,7 @@ class TestJobOptimizationAddANameReport:
         request,
         configuration: dict,
         append_file_factory,
+        mapping_file_factory,
     ):
 
         with config_lines(configuration, config_dict=line_config):
@@ -70,8 +72,29 @@ class TestJobOptimizationAddANameReport:
                 base_path_sftp="./Add-A-Name",
                 local_files=[append_file_path.name],
             )
+
+            files = mapping_file_factory(local_files, extension=".dmt")
             FileUploader.process_files(
-                sftp_client=sftp_client, dir="add_a_name", local_files=local_files
+                sftp_client=sftp_client,
+                dir=str(
+                    Path(__file__).resolve().parent.parent
+                    / "tests"
+                    / "data"
+                    / "generated_mapping_files"
+                ),
+                local_files=files,
+            )
+
+            uploaded_files = FileUploader.process_files(
+                sftp_client=sftp_client,
+                dir=str(
+                    Path(__file__).resolve().parent.parent
+                    / "tests"
+                    / "data"
+                    / "address_files"
+                    / "add_a_name"
+                ),
+                local_files=local_files,
             )
 
             job_client.create_job(
@@ -131,6 +154,7 @@ class TestJobOptimizationAddANameReport:
         sftp_client: SFTPClient,
         configuration: dict,
         append_file_factory,
+        mapping_file_factory,
     ):
         IMB_SEQ_START = 100
         test_id = "test_aan_wrong_version_id"
@@ -167,9 +191,30 @@ class TestJobOptimizationAddANameReport:
                 base_path_sftp="./Add-A-Name",
                 local_files=[append_file_path.name],
             )
+
+            files = mapping_file_factory(
+                ["test_add_a_name_100_27006.csv"], extension=".dmt"
+            )
             FileUploader.process_files(
-                sftp_client,
-                dir="add_a_name",
+                sftp_client=sftp_client,
+                dir=str(
+                    Path(__file__).resolve().parent.parent
+                    / "tests"
+                    / "data"
+                    / "generated_mapping_files"
+                ),
+                local_files=files,
+            )
+
+            uploaded_files = FileUploader.process_files(
+                sftp_client=sftp_client,
+                dir=str(
+                    Path(__file__).resolve().parent.parent
+                    / "tests"
+                    / "data"
+                    / "address_files"
+                    / "add_a_name"
+                ),
                 local_files=["test_add_a_name_100_27006.csv"],
             )
             # Create and configure job
@@ -194,4 +239,3 @@ class TestJobOptimizationAddANameReport:
             # Remove draft job after test
             finally:
                 job_client.delete()
-

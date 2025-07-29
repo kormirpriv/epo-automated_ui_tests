@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 
+from tests.conftest import mapping_file_factory
 from utils.file_uploader import FileUploader
 from utils.job_client import JobClient
 from utils.line_configuration import config_lines
@@ -58,12 +59,32 @@ class TestJobOptimizationReport:
         test_id: str,
         request,
         configuration: dict,
+        mapping_file_factory,
     ):
 
         with config_lines(configuration, config_dict=line_config):
             file_path = str(Path(__file__).parent.parent / bct_file_path)
+            files = mapping_file_factory(local_files, extension=".dmt")
             FileUploader.process_files(
-                sftp_client=sftp_client, dir="hd_only", local_files=local_files
+                sftp_client=sftp_client,
+                dir=str(
+                    Path(__file__).resolve().parent.parent
+                    / "tests"
+                    / "data"
+                    / "generated_mapping_files"
+                ),
+                local_files=files,
+            )
+            FileUploader.process_files(
+                sftp_client=sftp_client,
+                dir=str(
+                    Path(__file__).resolve().parent.parent
+                    / "tests"
+                    / "data"
+                    / "address_files"
+                    / "hd_only"
+                ),
+                local_files=local_files,
             )
 
             job_client.create_job(
@@ -117,4 +138,3 @@ class TestJobOptimizationReport:
                         ), f"Mismatches found in report {filename}:\n" + "\n".join(
                             errors
                         )
-

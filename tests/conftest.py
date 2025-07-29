@@ -1,4 +1,5 @@
 import logging
+import shutil
 import time
 from contextlib import contextmanager
 from logging import config, getLogger
@@ -217,5 +218,40 @@ def append_file_factory(tmp_path: Path, append_file_configuration) -> Path:
     yield _create
 
     for file_path in created_files:
+        if file_path.exists():
+            file_path.unlink()
+
+
+@pytest.fixture()
+def mapping_file_factory(tmp_path_factory) -> callable:
+    output_dir = (
+        Path(__file__).resolve().parent.parent
+        / "tests"
+        / "data"
+        / "generated_mapping_files"
+    )
+    created_files = []
+    template_mapping_file = (
+        Path(__file__).resolve().parent.parent
+        / "tests"
+        / "data"
+        / "templates"
+        / "address_file_mapping.dmt"
+    )
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    def _create(file_names: list[str], extension: str):
+        for file_name in file_names:
+            file_name_with_ext = f"{file_name.split(".")[0]}{extension}"
+            target_path = output_dir / file_name_with_ext
+            shutil.copy(template_mapping_file, target_path)
+            created_files.append(file_name_with_ext)
+
+        return created_files
+
+    yield _create
+
+    for file_name in created_files:
+        file_path = Path(output_dir / file_name)
         if file_path.exists():
             file_path.unlink()

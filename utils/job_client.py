@@ -100,7 +100,7 @@ class JobClient:
         scf_pallet_protection_enabled: bool = False,
         adc_ndc_pallet_protection_enabled: bool = False,
         add_a_name_amount: int = 0,
-        optimize: bool = True
+        optimize: bool = True,
     ):
         co_mail_facilities_pks = [
             co_mail_facility["pk"]
@@ -117,7 +117,7 @@ class JobClient:
                 "pk": address_file["versions"][0]["pk"],
                 "add_a_name_amount": add_a_name_amount,
                 "co_mail_facilities_pks": co_mail_facilities_pks,
-                "optimize": optimize
+                "optimize": optimize,
             }
             for address_file in self._get_address_files(job_id)
         ]

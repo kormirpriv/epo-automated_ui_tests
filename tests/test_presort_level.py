@@ -8,6 +8,8 @@ from pathlib import Path
 
 import pandas as pd
 import pytest
+
+from tests.conftest import mapping_file_factory
 from utils.api_client import APIClient
 from utils.file_uploader import FileUploader
 from utils.job_client import JobClient
@@ -51,11 +53,34 @@ class TestJobOptimizationReport:
         test_id: str,
         request,
         configuration: dict,
+        mapping_file_factory,
     ):
         file_path = str(Path(__file__).parent.parent / bct_file_path)
-        uploaded_files = FileUploader.process_files(
-            sftp_client=sftp_client, dir="presort_level", local_files=local_files
+
+        files = mapping_file_factory(local_files, extension=".dmt")
+        FileUploader.process_files(
+            sftp_client=sftp_client,
+            dir=str(
+                Path(__file__).resolve().parent.parent
+                / "tests"
+                / "data"
+                / "generated_mapping_files"
+            ),
+            local_files=files,
         )
+
+        uploaded_files = FileUploader.process_files(
+            sftp_client=sftp_client,
+            dir=str(
+                Path(__file__).resolve().parent.parent
+                / "tests"
+                / "data"
+                / "address_files"
+                / "presort_level"
+            ),
+            local_files=local_files,
+        )
+
         job_client.create_job(
             name=f"test_{test_id}", file_path=file_path, notes="automated_test"
         )

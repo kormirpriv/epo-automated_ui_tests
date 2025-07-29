@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 
+from tests.conftest import mapping_file_factory
 from utils.file_generators import generate_append_version_excel, random_prefix
 from utils.file_uploader import FileUploader
 from utils.job_client import JobClient
@@ -65,6 +66,7 @@ class TestJobOptimizationImbSeq:
         request,
         configuration: dict,
         append_file_factory,
+        mapping_file_factory,
     ):
         IMB_SEQ_START = 100
         test_id = f"test_{test_id}_{random_prefix()}"
@@ -75,9 +77,30 @@ class TestJobOptimizationImbSeq:
             file_path = Path(__file__).parent.parent / bct_file_path
             append_file_path = append_file_factory("AMR001", IMB_SEQ_START)
 
+            files = mapping_file_factory(local_files, extension=".dmt")
             FileUploader.process_files(
-                sftp_client, dir="imb_seq", local_files=local_files
+                sftp_client=sftp_client,
+                dir=str(
+                    Path(__file__).resolve().parent.parent
+                    / "tests"
+                    / "data"
+                    / "generated_mapping_files"
+                ),
+                local_files=files,
             )
+
+            uploaded_files = FileUploader.process_files(
+                sftp_client=sftp_client,
+                dir=str(
+                    Path(__file__).resolve().parent.parent
+                    / "tests"
+                    / "data"
+                    / "address_files"
+                    / "imb_seq"
+                ),
+                local_files=local_files,
+            )
+
             FileUploader.process_files(
                 sftp_client,
                 dir=append_file_path.parent,
@@ -135,6 +158,7 @@ class TestJobOptimizationImbSeq:
         sftp_client: SFTPClient,
         configuration: dict,
         append_file_factory,
+        mapping_file_factory,
     ):
         IMB_SEQ_START = 100
         test_id = "imb_seq_wrong_version_id"
@@ -161,11 +185,32 @@ class TestJobOptimizationImbSeq:
             )
             append_file_path = append_file_factory("wrong_id", IMB_SEQ_START)
 
+            files = mapping_file_factory(
+                ["24MXD04_AMELEGR1_60369_zip5_all.csv"], extension=".dmt"
+            )
             FileUploader.process_files(
-                sftp_client,
-                dir="imb_seq",
+                sftp_client=sftp_client,
+                dir=str(
+                    Path(__file__).resolve().parent.parent
+                    / "tests"
+                    / "data"
+                    / "generated_mapping_files"
+                ),
+                local_files=files,
+            )
+
+            uploaded_files = FileUploader.process_files(
+                sftp_client=sftp_client,
+                dir=str(
+                    Path(__file__).resolve().parent.parent
+                    / "tests"
+                    / "data"
+                    / "address_files"
+                    / "imb_seq"
+                ),
                 local_files=["24MXD04_AMELEGR1_60369_zip5_all.csv"],
             )
+
             FileUploader.process_files(
                 sftp_client,
                 dir=append_file_path.parent,
