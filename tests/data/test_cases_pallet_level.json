@@ -1,11 +1,18 @@
 [{
     "id": "zip3_scf",
-    "local_files": [
-      "24MXD04_AMELEGR1_60369_zip3_unique_zip5.csv"
-    ],
-    "bct_file_path": "tests/data/bct_files/pallet_level/bct_zip3_unique_zip5_scf.xlsx",
+    "local_files": {
+      "1": {
+        "Quantity": 86,
+        "Weight": 47,
+        "cart_unique": 35,
+        "zip_unique": true,
+        "zip4_unique": true,
+        "lot_unique": 55,
+        "dpbc_unique": 55
+  }
+},
     "results": {
-      "15131-Aviation Safety.xlsx": {
+      "12345-Aviation Safety.xlsx": {
         "containerization_discount": {
           "scf_non_cr": {
             "before_non_hd": 86,
@@ -15,14 +22,22 @@
       }
     }
   },
+
   {
     "id": "zip3_non_scf",
-    "local_files": [
-      "24MXD04_AMELEGR1_60369_zip3_non_scf.csv"
-    ],
-    "bct_file_path": "tests/data/bct_files/pallet_level/bct_zip3_non_scf.xlsx",
+    "local_files": {
+      "1": {
+        "Quantity": 86,
+        "Weight": 46,
+        "cart_unique": 35,
+        "zip_unique": true,
+        "zip4_unique": true,
+        "lot_unique": 55,
+        "dpbc_unique": 55
+  }
+    },
     "results": {
-      "15131-Aviation Safety.xlsx": {
+      "12345-Aviation Safety.xlsx": {
         "containerization_discount": {
           "scf_non_cr": {
             "before_non_hd": 0,
@@ -32,16 +47,29 @@
       }
     }
   },
-
   {
     "id": "zip5_non_scf",
-    "local_files": [
-      "24MXD04_AMELEGR1_60369_zip5_v1_non_scf.csv",
-      "24MXD04_AMELEGR1_60369_zip5_v2_non_scf.csv"
-    ],
-    "bct_file_path": "tests/data/bct_files/pallet_level/bct_zip5_v1_v2_non_scf.xlsx",
+    "local_files":{
+      "1": {
+        "Quantity": 80,
+        "Weight": 33,
+        "cart_unique": 35,
+        "zip_unique": 24,
+        "zip4_unique": true,
+        "lot_unique": 51,
+        "dpbc_unique": 61
+  },
+    "2": {
+        "Quantity": 40,
+        "Weight": 33,
+        "cart_unique": true,
+        "zip_unique": true,
+        "zip4_unique": true,
+        "lot_unique": true,
+        "dpbc_unique": true
+  }},
     "results": {
-      "15131-Aviation Safety.xlsx": {
+      "12345-Aviation Safety.xlsx": {
         "containerization_discount": {
           "scf_non_cr": {
             "before_non_hd": 0,
@@ -53,13 +81,27 @@
   },
    {
     "id": "zip5_scf",
-    "local_files": [
-      "24MXD04_AMELEGR1_60369_zip5_v1_scf.csv",
-      "24MXD04_AMELEGR1_60369_zip5_v2_scf.csv"
-    ],
-    "bct_file_path": "tests/data/bct_files/pallet_level/bct_zip5_scf.xlsx",
+    "local_files":{
+      "1": {
+        "Quantity": 80,
+        "Weight": 33.34,
+        "cart_unique": true,
+        "zip_unique": 24,
+        "zip4_unique": true,
+        "lot_unique": 51,
+        "dpbc_unique": 61
+  },
+    "2": {
+        "Quantity": 40,
+        "Weight": 33.34,
+        "cart_unique": true,
+        "zip_unique": 16,
+        "zip4_unique": true,
+        "lot_unique": true,
+        "dpbc_unique": true
+  }},
     "results": {
-      "15131-Aviation Safety.xlsx": {
+      "12345-Aviation Safety.xlsx": {
         "containerization_discount": {
           "scf_non_cr": {
             "before_non_hd": 0,
@@ -69,12 +111,12 @@
       }
     }
   },
-    {
+{
     "id": "zip5_mix_scf_crp",
     "local_files": [
-      "24MXD04_AMELEGR1_60369_v1_mix_scf_crp.csv",
-      "24MXD04_AMELEGR1_60369_v2_mix_scf_crp.csv",
-      "24MXD04_AMELEGR1_60369_v3_mix_scf_crp.csv"
+      "v1_mix_scf_crp.csv",
+      "v2_mix_scf_crp.csv",
+      "v3_mix_scf_crp.csv"
     ],
     "bct_file_path": "tests/data/bct_files/pallet_level/bct_mix_set_scf_crp_pallet_v1_v2_v3.xlsx",
     "results": {
@@ -92,4 +134,8 @@
       }
     }
   }
+
 ]
+
+
+

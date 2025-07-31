@@ -76,6 +76,9 @@ class TestJobOptimizationImbSeq:
             # Prepare files
             file_path = Path(__file__).parent.parent / bct_file_path
             append_file_path = append_file_factory("AMR001", IMB_SEQ_START)
+            address_dir = str(
+                Path(__file__).parent.parent / "tests/data/address_files/imb_seq"
+            )
 
             files = mapping_file_factory(local_files, extension=".dmt")
             FileUploader.process_files(

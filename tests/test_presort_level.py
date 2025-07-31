@@ -56,6 +56,9 @@ class TestJobOptimizationReport:
         mapping_file_factory,
     ):
         file_path = str(Path(__file__).parent.parent / bct_file_path)
+        address_dir = str(
+            Path(__file__).parent.parent / "tests/data/address_files/presort_level"
+        )
 
         files = mapping_file_factory(local_files, extension=".dmt")
         FileUploader.process_files(

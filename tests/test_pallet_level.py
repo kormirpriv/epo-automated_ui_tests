@@ -13,6 +13,7 @@ from tests.conftest import mapping_file_factory
 from utils.api_client import APIClient
 from utils.file_uploader import FileUploader
 from utils.job_client import JobClient
+from utils.load_test_cases import load_raw_test_cases, generate_test_case_files
 from utils.report_parser import parse_summary_split, parse_report
 from utils.sftp_client import SFTPClient
 from utils.validator import (
@@ -27,19 +28,22 @@ logger = logging.getLogger(__name__)
 
 class TestPalletLevel:
 
-    with open(
-        str(Path(__file__).parent.parent / "tests/data/test_cases_pallet_level.json"),
-        encoding="utf-8",
-    ) as f:
-        raw_data = json.load(f)
-        test_cases = [
-            (d["local_files"], d["bct_file_path"], d["results"], d["id"])
-            for d in raw_data
-        ]
-        test_ids = [d["id"] for d in raw_data]
+    BASE_DIR = Path(__file__).parent.parent
+    TEST_CASES_PATH = BASE_DIR / "tests/data/test_cases_pallet_level.json"
+    ADDRESS_TEMPLATE = BASE_DIR / "tests/data/templates/address_template.csv"
+    BCT_TEMPLATE = BASE_DIR / "tests/data/templates/bct_template.xlsx"
+    OUTPUT_DIR = BASE_DIR / "tests/data/address_files/generated"
+
+    raw_data = load_raw_test_cases(TEST_CASES_PATH)
+    test_cases, test_ids = generate_test_case_files(
+        raw_data=raw_data,
+        address_template=ADDRESS_TEMPLATE,
+        bct_template=BCT_TEMPLATE,
+        output_dir=OUTPUT_DIR,
+    )
 
     @pytest.mark.parametrize(
-        "local_files, bct_file_path, expected_results, test_id",
+        "local_files, bct_file_path, expected_results, test_id, dir",
         test_cases,
         ids=test_ids,
     )
@@ -52,8 +56,10 @@ class TestPalletLevel:
         expected_results: dict,
         test_id: str,
         request,
+        dir: str,
         mapping_file_factory,
     ):
+
         file_path = str(Path(__file__).parent.parent / bct_file_path)
         files = mapping_file_factory(local_files, extension=".dmt")
         FileUploader.process_files(
@@ -69,13 +75,7 @@ class TestPalletLevel:
 
         uploaded_files = FileUploader.process_files(
             sftp_client=sftp_client,
-            dir=str(
-                Path(__file__).resolve().parent.parent
-                / "tests"
-                / "data"
-                / "address_files"
-                / "pallet_level"
-            ),
+            dir=dir,
             local_files=local_files,
         )
         job_client.create_job(

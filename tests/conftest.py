@@ -222,6 +222,28 @@ def append_file_factory(tmp_path: Path, append_file_configuration) -> Path:
             file_path.unlink()
 
 
+GENERATED_DIR = Path(__file__).parent.parent / "tests/data/address_files/generated"
+
+
+@pytest.fixture(scope="session", autouse=True)
+def clean_generated_dir_after_tests(path=GENERATED_DIR):
+    yield
+    if not path.exists():
+        return
+    for p in sorted(path.rglob("*"), reverse=True):
+        try:
+            if p.is_file():
+                p.unlink()
+            elif p.is_dir():
+                p.rmdir()
+        except Exception as e:
+            logger.info(f"Failed to remove {p}: {e}")
+    try:
+        path.rmdir()
+    except Exception as e:
+        logger.info(f"Failed to remove root directory: {e}")
+
+
 @pytest.fixture()
 def mapping_file_factory(tmp_path_factory) -> callable:
     output_dir = (
@@ -242,7 +264,7 @@ def mapping_file_factory(tmp_path_factory) -> callable:
 
     def _create(file_names: list[str], extension: str):
         for file_name in file_names:
-            file_name_with_ext = f"{file_name.split(".")[0]}{extension}"
+            file_name_with_ext = f"{str(file_name).split(".")[0]}{extension}"
             target_path = output_dir / file_name_with_ext
             shutil.copy(template_mapping_file, target_path)
             created_files.append(file_name_with_ext)

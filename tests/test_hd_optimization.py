@@ -64,6 +64,9 @@ class TestJobOptimizationReport:
 
         with config_lines(configuration, config_dict=line_config):
             file_path = str(Path(__file__).parent.parent / bct_file_path)
+            address_dir = str(
+                Path(__file__).parent.parent / "tests/data/address_files/hd_only"
+            )
             files = mapping_file_factory(local_files, extension=".dmt")
             FileUploader.process_files(
                 sftp_client=sftp_client,

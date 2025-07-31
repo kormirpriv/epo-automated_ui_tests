@@ -141,7 +141,7 @@ class FileUploader:
         archive_files = []
         error_files = []
 
-        if "generated" not in str(dir):
+        if "generated_mapping_files" not in str(dir):
 
             for file in uploaded_files:
                 logger.info(msg=f"Processing {file}")
