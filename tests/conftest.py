@@ -17,6 +17,7 @@ from utils.file_downloader import FileDownloader
 from utils.file_generators import generate_append_version_excel
 from utils.file_uploader import FileUploader
 from utils.job_client import JobClient
+from utils.models.hd_config import HdConfig
 from utils.report_saver import save_reports
 from utils.sftp_client import SFTPClient
 from utils.line_configuration import config_lines
@@ -120,48 +121,10 @@ def hd_configuration(configuration: dict):
     response = api_client.get("configs/hd-config")
     response.raise_for_status()
     initial_hd_config = response.json()
-    hd_config = {
-        "use_dll_hd": configuration.get("postal_configuration")
-        .get("hd_configuration")
-        .get("use_dll_hd"),
-        "pallet_helper_added_percentage": configuration.get("postal_configuration")
-        .get("hd_configuration")
-        .get("5d_helper_capacity"),
-        "pallet_helper_ratio": configuration.get("postal_configuration")
-        .get("hd_configuration")
-        .get("5d_helper_ratio"),
-        "aan_saturation_ratio": configuration.get("postal_configuration")
-        .get("hd_configuration")
-        .get("aan_ratio"),
-        "aan_depth_hd": configuration.get("postal_configuration")
-        .get("hd_configuration")
-        .get("aan_depth_hd"),
-        "aan_depth_hd_plus": configuration.get("postal_configuration")
-        .get("hd_configuration")
-        .get("aan_depth_hd_plus"),
-        "enable_hd_logs": configuration["postal_configuration"]["hd_configuration"][
-            "enable_hd_logs"
-        ],
-        "scheduled_min_std": configuration["postal_configuration"]["hd_configuration"][
-            "scheduled_min_std"
-        ],
-        "scheduled_min_per": configuration["postal_configuration"]["hd_configuration"][
-            "scheduled_min_per"
-        ],
-        "unscheduled_min_per": configuration["postal_configuration"][
-            "hd_configuration"
-        ]["unscheduled_min_per"],
-        "unscheduled_min_std": configuration["postal_configuration"][
-            "hd_configuration"
-        ]["unscheduled_min_std"],
-        "max_pieces": configuration["postal_configuration"]["hd_configuration"][
-            "max_pieces"
-        ],
-    }
-
-    response = api_client.patch(endpoint="configs/hd-config", json=hd_config)
+    hd_config = HdConfig.from_configuration(configuration)
+    response = api_client.patch(endpoint="configs/hd-config", json=hd_config.as_dict())
     response.raise_for_status()
-    logging.info(f"Added HD configuration for tests - {hd_config}")
+    logging.info(f"Added HD configuration for tests - {hd_config.as_dict()}")
     yield
     response = api_client.patch(endpoint="configs/hd-config", json=initial_hd_config)
     response.raise_for_status()

@@ -15,9 +15,9 @@ postal_configuration:
   postage_pk: ${POSTAGE_PK}
   job_timeout: ${JOB_TIMEOUT}
   hd_configuration:
-    5d_helper_ratio: ${FIVE_D_HELPER_RATIO}
-    5d_helper_capacity: ${FIVE_D_HELPER_CAPACITY}
-    aan_ratio: ${AAN_RATIO}
+    aan_per_pocket_min: ${AAN_PER_POCKET_MIN}
+    aan_std_pocket_min: ${AAN_STD_POCKET_MIN}
+    aan_saturation_ratio: ${AAN_RATIO}
     aan_depth_hd: ${AAN_DEPTH_HD}
     aan_depth_hd_plus: ${AAN_DEPTH_HD_PLUS}
     use_dll_hd: ${USE_DLL_HD}
@@ -27,4 +27,13 @@ postal_configuration:
     unscheduled_min_per: ${UNSCHEDULED_MIN_PER}
     unscheduled_min_std: ${UNSCHEDULED_MIN_STD}
     max_pieces: ${MAX_PIECES}
+    direct_sort_pallet_helper_scheduled_percentage: ${DIRECT_SORT_PALLET_HELPER_SCHEDULED_PERCENTAGE}
+    direct_sort_pallet_helper_unscheduled_percentage: ${DIRECT_SORT_PALLET_HELPER_UNSCHEDULED_PERCENTAGE}
+    scf_pallet_helper_scheduled_percentage: ${SCF_PALLET_HELPER_SCHEDULED_PERCENTAGE}
+    scf_pallet_helper_unscheduled_percentage: ${SCF_PALLET_HELPER_UNSCHEDULED_PERCENTAGE}
+    direct_sort_pallet_helper_scheduled_beyond_capacity: ${DIRECT_SORT_PALLET_HELPER_SCHEDULED_BEYOND_CAPACITY}
+    direct_sort_pallet_helper_unscheduled_beyond_capacity: ${DIRECT_SORT_PALLET_HELPER_UNSCHEDULED_BEYOND_CAPACITY}
+    scf_pallet_helper_scheduled_beyond_capacity: ${SCF_PALLET_HELPER_SCHEDULED_BEYOND_CAPACITY}
+    scf_pallet_helper_unscheduled_beyond_capacity: ${SCF_PALLET_HELPER_UNSCHEDULED_BEYOND_CAPACITY}
+
 
