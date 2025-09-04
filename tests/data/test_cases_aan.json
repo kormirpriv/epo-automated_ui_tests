@@ -22,14 +22,38 @@
                     }
                 }
             },
-
             "summary": "Summary Split - test_add_a_name_99_pieces.xlsx",
             "locations": {
                 "test_add_a_name_99_27006.csv": {
                     "CR": 99
                 }
-            }
-        },
+            },
+            "aan_reports": {
+            "bundle_summary": [{
+                "LEVEL": "TOTAL",
+                "BUNDLE NUMBER": null,
+                "BUNDLE SIZE": null,
+                "FINAL SIZE": null,
+                "RESIDENTIAL": null,
+                "HELPED": 0.0,
+                "ADDED": 0.0,
+                "FAK001": 0.0
+            },
+            {
+                "LEVEL": "FAAN MAX",
+                "BUNDLE NUMBER": null,
+                "BUNDLE SIZE": null,
+                "FINAL SIZE": null,
+                "RESIDENTIAL": null,
+                "HELPED": null,
+                "ADDED": null,
+                "FAK001": 25.0
+            }],
+        "by_version": [
+        ],
+         "summary": [
+        ]
+        }},
          "attributes": {"add_a_name_amount":  25},
         "line_config": [
             {
@@ -73,7 +97,50 @@
                 "test_add_a_name_100_27006.csv": {
                     "HD": 125
                 }
-            }
+            },
+        "aan_reports": {
+            "bundle_summary": [
+                {
+                "LEVEL": "HD",
+                "BUNDLE NUMBER": 1.0,
+                "BUNDLE SIZE": 100.0,
+                "FINAL SIZE": 125.0,
+                "RESIDENTIAL": "Y",
+                "HELPED": 100.0,
+                "ADDED": 25.0,
+                "FAK001": 25.0
+            },{
+                "LEVEL": "TOTAL",
+                "BUNDLE NUMBER": null,
+                "BUNDLE SIZE": null,
+                "FINAL SIZE": null,
+                "RESIDENTIAL": null,
+                "HELPED": 100.0,
+                "ADDED": 25.0,
+                "FAK001": 25.0
+            },
+            {
+                "LEVEL": "FAAN MAX",
+                "BUNDLE NUMBER": null,
+                "BUNDLE SIZE": null,
+                "FINAL SIZE": null,
+                "RESIDENTIAL": null,
+                "HELPED": null,
+                "ADDED": null,
+                "FAK001": 25.0
+            }],
+        "by_version": [
+            {"VersionID":  "FAK001",
+            "Zip":  27006,
+            "Cart": "R003",
+            "COUNT": 25}
+        ],
+         "summary": [
+            {"Zip":  27006,
+            "Cart": "R003",
+            "COUNT": 25}
+        ]
+        }
         },
          "attributes": {"add_a_name_amount":  25},
         "line_config": [
@@ -118,7 +185,50 @@
                 "test_add_a_name_180_27006.csv": {
                     "HD": 205
                 }
-            }
+            },
+            "aan_reports": {
+            "bundle_summary": [
+                {
+                "LEVEL": "HD",
+                "BUNDLE NUMBER": 1.0,
+                "BUNDLE SIZE": 180.0,
+                "FINAL SIZE": 205.0,
+                "RESIDENTIAL": "Y",
+                "HELPED": 180.0,
+                "ADDED": 25.0,
+                "FAK001": 25.0
+            },{
+                "LEVEL": "TOTAL",
+                "BUNDLE NUMBER": null,
+                "BUNDLE SIZE": null,
+                "FINAL SIZE": null,
+                "RESIDENTIAL": null,
+                "HELPED": 180.0,
+                "ADDED": 25.0,
+                "FAK001": 25.0
+            },
+            {
+                "LEVEL": "FAAN MAX",
+                "BUNDLE NUMBER": null,
+                "BUNDLE SIZE": null,
+                "FINAL SIZE": null,
+                "RESIDENTIAL": null,
+                "HELPED": null,
+                "ADDED": null,
+                "FAK001": 25.0
+            }],
+        "by_version": [
+            {"VersionID":  "FAK001",
+            "Zip":  27006,
+            "Cart": "R003",
+            "COUNT": 25}
+        ],
+         "summary": [
+            {"Zip":  27006,
+            "Cart": "R003",
+            "COUNT": 25}
+        ]
+        }
         },
          "attributes": {"add_a_name_amount":  25},
         "line_config": [
@@ -164,7 +274,50 @@
                 "test_add_a_name_299_27006.csv": {
                     "HD_plus": 300
                 }
-            }
+            },
+            "aan_reports": {
+            "bundle_summary": [
+                {
+                "LEVEL": "HDP",
+                "BUNDLE NUMBER": 1.0,
+                "BUNDLE SIZE": 299.0,
+                "FINAL SIZE": 300.0,
+                "RESIDENTIAL": "Y",
+                "HELPED": 299.0,
+                "ADDED": 1.0,
+                "FAK001": 1.0
+            },{
+                "LEVEL": "TOTAL",
+                "BUNDLE NUMBER": null,
+                "BUNDLE SIZE": null,
+                "FINAL SIZE": null,
+                "RESIDENTIAL": null,
+                "HELPED": 299.0,
+                "ADDED": 1.0,
+                "FAK001": 1.0
+            },
+            {
+                "LEVEL": "FAAN MAX",
+                "BUNDLE NUMBER": null,
+                "BUNDLE SIZE": null,
+                "FINAL SIZE": null,
+                "RESIDENTIAL": null,
+                "HELPED": null,
+                "ADDED": null,
+                "FAK001": 25.0
+            }],
+        "by_version": [
+            {"VersionID":  "FAK001",
+            "Zip":  27006,
+            "Cart": "R003",
+            "COUNT": 1}
+        ],
+         "summary": [
+            {"Zip":  27006,
+            "Cart": "R003",
+            "COUNT": 1}
+        ]
+        }
         },
          "attributes": {"add_a_name_amount":  25},
         "line_config": [
@@ -209,7 +362,33 @@
                 "test_add_a_name_300_27006.csv": {
                     "HD_plus": 300
                 }
-            }
+            },
+            "aan_reports": {
+            "bundle_summary": [{
+                "LEVEL": "TOTAL",
+                "BUNDLE NUMBER": null,
+                "BUNDLE SIZE": null,
+                "FINAL SIZE": null,
+                "RESIDENTIAL": null,
+                "HELPED": 0.0,
+                "ADDED": 0.0,
+                "FAK001": 0.0
+            },
+            {
+                "LEVEL": "FAAN MAX",
+                "BUNDLE NUMBER": null,
+                "BUNDLE SIZE": null,
+                "FINAL SIZE": null,
+                "RESIDENTIAL": null,
+                "HELPED": null,
+                "ADDED": null,
+                "FAK001": 25.0
+            }],
+        "by_version": [
+        ],
+         "summary": [
+        ]
+        }
         },
          "attributes": {"add_a_name_amount":  25},
         "line_config": [

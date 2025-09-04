@@ -2,7 +2,6 @@ import contextlib
 import io
 import json
 import logging
-import time
 import zipfile
 from pathlib import Path
 
@@ -16,6 +15,7 @@ from utils.sftp_client import SFTPClient
 from utils.validator import (
     process_summary_file,
     process_report_file,
+    process_aan_report,
 )
 from utils.waiters import wait_for_completion
 
@@ -132,16 +132,33 @@ class TestJobOptimizationAddANameReport:
                 assert z.namelist(), "Empty zip directory"
                 for filename in z.namelist():
                     with z.open(filename) as file:
+                        content = file.read()
+                        assert content, f"File {filename} from {response.url} is empty."
+                        file.seek(0)
                         if filename.endswith(".csv"):
-                            continue
-                        assert (
-                            file.read()
-                        ), f"File {filename} from {response.url} is empty."
-                        if expected_results["summary"] in filename:
+                            # validates aan bundle summary report
+                            if "BUNDLE SUMMARY" in filename:
+                                errors = process_aan_report(
+                                    file,
+                                    expected_results["aan_reports"]["bundle_summary"],
+                                )
+                            # validates aan by version report
+                            elif "Version" in filename:
+                                errors = process_aan_report(
+                                    file, expected_results["aan_reports"]["by_version"]
+                                )
+                            # validates aan summary report
+                            elif "Summary" in filename:
+                                errors = process_aan_report(
+                                    file, expected_results["aan_reports"]["summary"]
+                                )
+                        # validates summary split report
+                        elif expected_results["summary"] in filename:
                             errors = process_summary_file(
                                 file, expected_results["locations"]
                             )
                         else:
+                            # validates version report
                             errors = process_report_file(
                                 file, expected_results[filename]
                             )
