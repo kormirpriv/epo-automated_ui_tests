@@ -28,6 +28,30 @@
                     "CR": 99
                 }
             },
+
+            "summary_splits": [
+        {
+          "Version-ID": "FAK001",
+          "Line Appears On": 1,
+          "Quantity": 99}
+      ],
+      "lines_summary": {
+          "HD SEGMENTS": {
+            "Scheduled": "ALL_ZERO",
+            "Unscheduled": "ALL_ZERO"
+          },
+          "NON-HD SEGMENTS": {
+            "Scheduled": {
+              "VERSIONS": 1,
+              "POCKETS": 1,
+              "QTY": 99,
+              "CR Basic": 99,
+              "Direct Sort": 99,
+              "ORIGIN": 0
+            },
+            "Unscheduled": "ALL_ZERO"
+          }
+        },
             "aan_reports": {
             "bundle_summary": [{
                 "LEVEL": "TOTAL",
@@ -98,6 +122,29 @@
                     "HD": 125
                 }
             },
+            "summary_splits": [
+        {
+          "Version-ID": "FAK001",
+          "Line Appears On": 1,
+          "Quantity": 125}
+      ],
+      "lines_summary": {
+          "HD SEGMENTS": {
+            "Scheduled": {
+              "VERSIONS": 1,
+              "POCKETS": 1,
+              "QTY": 125,
+              "SAT/HDP/HD": 125,
+              "Direct Sort": 125,
+              "ORIGIN": 0
+            },
+            "Unscheduled": "ALL_ZERO"
+          },
+          "NON-HD SEGMENTS": {
+            "Scheduled": "ALL_ZERO",
+            "Unscheduled": "ALL_ZERO"
+          }
+        },
         "aan_reports": {
             "bundle_summary": [
                 {
@@ -186,6 +233,29 @@
                     "HD": 205
                 }
             },
+            "summary_splits": [
+        {
+          "Version-ID": "FAK001",
+          "Line Appears On": 1,
+          "Quantity": 205}
+      ],
+      "lines_summary": {
+          "HD SEGMENTS": {
+            "Scheduled": {
+              "VERSIONS": 1,
+              "POCKETS": 1,
+              "QTY": 205,
+             "SAT/HDP/HD": 205,
+              "Direct Sort": 205,
+              "ORIGIN": 0
+            },
+            "Unscheduled": "ALL_ZERO"
+          },
+          "NON-HD SEGMENTS": {
+            "Scheduled":"ALL_ZERO",
+            "Unscheduled": "ALL_ZERO"
+          }
+        },
             "aan_reports": {
             "bundle_summary": [
                 {
@@ -275,6 +345,29 @@
                     "HD_plus": 300
                 }
             },
+            "summary_splits": [
+        {
+          "Version-ID": "FAK001",
+          "Line Appears On": 1,
+          "Quantity": 300}
+      ],
+      "lines_summary": {
+          "HD SEGMENTS": {
+            "Scheduled": {
+              "VERSIONS": 1,
+              "POCKETS": 1,
+              "QTY": 300,
+             "SAT/HDP/HD": 300,
+              "Direct Sort": 300,
+              "ORIGIN": 0
+            },
+            "Unscheduled": "ALL_ZERO"
+          },
+          "NON-HD SEGMENTS": {
+            "Scheduled":"ALL_ZERO",
+            "Unscheduled": "ALL_ZERO"
+          }
+        },
             "aan_reports": {
             "bundle_summary": [
                 {
@@ -363,6 +456,29 @@
                     "HD_plus": 300
                 }
             },
+            "summary_splits": [
+        {
+          "Version-ID": "FAK001",
+          "Line Appears On": 1,
+          "Quantity": 300}
+      ],
+      "lines_summary": {
+          "HD SEGMENTS": {
+            "Scheduled": {
+              "VERSIONS": 1,
+              "POCKETS": 1,
+              "QTY": 300,
+             "SAT/HDP/HD": 300,
+              "Direct Sort": 300,
+              "ORIGIN": 0
+            },
+            "Unscheduled": "ALL_ZERO"
+          },
+          "NON-HD SEGMENTS": {
+            "Scheduled":"ALL_ZERO",
+            "Unscheduled": "ALL_ZERO"
+          }
+        },
             "aan_reports": {
             "bundle_summary": [{
                 "LEVEL": "TOTAL",
