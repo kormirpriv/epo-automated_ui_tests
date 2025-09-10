@@ -1,5 +1,8 @@
+import math
 import os
+from typing import List
 
+import numpy as np
 import pandas as pd
 from pathlib import Path
 
@@ -98,3 +101,26 @@ def parse_summary_split(df: DataFrame) -> dict:
         }
 
     return result
+
+
+def parse_aan_report(report: DataFrame) -> list[dict]:
+    records = report.to_dict(orient="records")
+
+    normalized = []
+    for row in records:
+        clean_row = {
+            key: normalize_value(val)
+            for key, val in row.items()
+            if not key.startswith("Unnamed")
+        }
+        normalized.append(clean_row)
+
+    return normalized
+
+
+def normalize_value(value):
+    if value is None or (isinstance(value, float) and math.isnan(value)):
+        return None
+    if isinstance(value, np.generic):
+        return value.item()
+    return value

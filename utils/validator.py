@@ -2,7 +2,7 @@ import zipfile
 
 import pandas as pd
 
-from utils.report_parser import parse_summary_split, parse_report
+from utils.report_parser import parse_summary_split, parse_report, parse_aan_report
 
 
 def process_summary_file(summary_file: zipfile, expected_summary: dict) -> list[str]:
@@ -37,3 +37,21 @@ def compare_nested_dicts(expected: dict, actual: dict, path: str = "") -> list[s
             )
 
     return errors
+
+
+def process_aan_report(report_file: zipfile, expected_report: dict) -> list[str]:
+    df = pd.read_csv(report_file)
+    report = parse_aan_report(df)
+
+    errors = []
+    for i, (expected_row, actual_row) in enumerate(zip(expected_report, report)):
+        row_errors = compare_nested_dicts(expected_row, actual_row, path=f"Row {i}")
+        errors.extend(row_errors)
+
+    if len(expected_report) != len(report):
+        errors.append(
+            f"Row count mismatch: expected {len(expected_report)}, got {len(report)}"
+        )
+
+    return errors
+
