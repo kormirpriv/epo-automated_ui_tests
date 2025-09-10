@@ -55,7 +55,38 @@
                 "24MXD04_TWC_36932_zip5_cart_mini_hd.csv": {
                     "HD_plus": 150
                 }
-            }
+            },
+            "summary_splits": [
+        {
+          "Version-ID": "FAK001",
+          "Line Appears On": 1,
+          "Quantity": 150},
+                {
+          "Version-ID": "LCN001",
+          "Line Appears On": 1,
+          "Quantity": 150},
+                {
+          "Version-ID": "TWC001",
+          "Line Appears On": 1,
+          "Quantity": 150}
+            ],
+      "lines_summary": {
+          "HD SEGMENTS": {
+            "Scheduled": {
+              "VERSIONS": 3,
+              "POCKETS": 3,
+              "QTY": 450,
+             "SAT/HDP/HD": 450,
+              "Direct Sort": 450,
+              "ORIGIN": 0
+            },
+            "Unscheduled": "ALL_ZERO"
+          },
+          "NON-HD SEGMENTS": {
+            "Scheduled":"ALL_ZERO",
+            "Unscheduled": "ALL_ZERO"
+          }
+        }
         },
         "line_config": [
             {

@@ -16,6 +16,8 @@ from utils.sftp_client import SFTPClient
 from utils.validator import (
     process_summary_file,
     process_report_file,
+    process_lines_summary_file,
+    process_summary_splits_file,
 )
 from utils.waiters import wait_for_completion
 
@@ -131,6 +133,16 @@ class TestJobOptimizationReport:
                         if expected_results["summary"] in filename:
                             errors = process_summary_file(
                                 file, expected_results["locations"]
+                            )
+                            errors.extend(
+                                process_lines_summary_file(
+                                    file, expected_results["lines_summary"]
+                                )
+                            )
+                            errors.extend(
+                                process_summary_splits_file(
+                                    file, expected_results["summary_splits"]
+                                )
                             )
                         else:
                             errors = process_report_file(

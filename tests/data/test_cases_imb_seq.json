@@ -28,8 +28,26 @@
                 "24MXD04_AMELEGR1_60369_zip5_all.csv": {
                     "CR": 220
                 }
-            }
-        },
+            },
+          "summary_splits": [
+        {
+          "Version-ID": null,
+          "Line Appears On": null,
+          "Quantity": null}
+
+            ],
+      "lines_summary": {
+          "HD SEGMENTS": {
+            "Scheduled": "ALL_ZERO",
+            "Unscheduled": "ALL_ZERO"
+          },
+          "NON-HD SEGMENTS": {
+            "Scheduled":"ALL_ZERO",
+            "Unscheduled": "ALL_ZERO"
+          }
+        }
+
+      },
          "attributes": {"imb_seq":  100},
         "line_config": [
             {

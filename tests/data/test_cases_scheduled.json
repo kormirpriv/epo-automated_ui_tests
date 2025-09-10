@@ -42,8 +42,40 @@
         "24MXD04_LASCANR1_50774_36932_zip3_5prd.csv": {
           "MXD": 1
         }
+      },
+      "summary_splits": [
+        {
+          "Version-ID": "FAK001",
+          "Line Appears On": 1,
+          "Quantity": 1},
+        {
+          "Version-ID": "LCN001",
+          "Line Appears On": 1,
+          "Quantity": 1},
+        {
+          "Version-ID": "TWC001",
+          "Line Appears On": 1,
+          "Quantity": 5}
+      ],
+      "lines_summary": {
+          "HD SEGMENTS": {
+            "Scheduled": "ALL_ZERO",
+            "Unscheduled": "ALL_ZERO"
+          },
+          "NON-HD SEGMENTS": {
+            "Scheduled": {
+              "VERSIONS": 3,
+              "POCKETS": 3,
+              "QTY": 7,
+              "5Digit or less": 7,
+              "ORIGIN": 7
+            },
+            "Unscheduled": "ALL_ZERO"
+          }
+        }
+
       }
-    }
+
   },
   {
     "id": "zip3_6prd",
@@ -93,7 +125,37 @@
         "24MXD04_LASCANR1_50774_36932_zip3_6prd.csv": {
           "MXD": 1
         }
-      }
+      },
+            "summary_splits": [
+        {
+          "Version-ID": "FAK001",
+          "Line Appears On": 1,
+          "Quantity": 1},
+        {
+          "Version-ID": "LCN001",
+          "Line Appears On": 1,
+          "Quantity": 1},
+        {
+          "Version-ID": "TWC001",
+          "Line Appears On": 1,
+          "Quantity": 6}
+      ],
+      "lines_summary": {
+          "HD SEGMENTS": {
+            "Scheduled": "ALL_ZERO",
+            "Unscheduled": "ALL_ZERO"
+          },
+          "NON-HD SEGMENTS": {
+            "Scheduled": {
+              "VERSIONS": 3,
+              "POCKETS": 3,
+              "QTY": 8,
+              "5Digit or less": 8,
+              "ORIGIN": 8
+            },
+            "Unscheduled": "ALL_ZERO"
+          }
+        }
     }
   },
   {
@@ -140,7 +202,37 @@
         "24MXD04_LASCANR1_50774_36932_zip3_9std.csv": {
           "MXD": 2
         }
-      }
+      },
+            "summary_splits": [
+        {
+          "Version-ID": "FAK001",
+          "Line Appears On": 1,
+          "Quantity": 4},
+        {
+          "Version-ID": "LCN001",
+          "Line Appears On": 1,
+          "Quantity": 2},
+        {
+          "Version-ID": "TWC001",
+          "Line Appears On": 1,
+          "Quantity": 3}
+      ],
+      "lines_summary": {
+          "HD SEGMENTS": {
+            "Scheduled": "ALL_ZERO",
+            "Unscheduled": "ALL_ZERO"
+          },
+          "NON-HD SEGMENTS": {
+            "Scheduled": {
+              "VERSIONS": 3,
+              "POCKETS": 3,
+              "QTY": 9,
+              "5Digit or less": 9,
+              "ORIGIN": 9
+            },
+            "Unscheduled": "ALL_ZERO"
+          }
+        }
     }
   },
   {
@@ -199,7 +291,37 @@
         "24MXD04_LASCANR1_50774_36932_zip3_10std.csv": {
           "three_digit": 2
         }
-      }
+      },
+            "summary_splits": [
+        {
+          "Version-ID": "FAK001",
+          "Line Appears On": 1,
+          "Quantity": 5},
+        {
+          "Version-ID": "LCN001",
+          "Line Appears On": 1,
+          "Quantity": 2},
+        {
+          "Version-ID": "TWC001",
+          "Line Appears On": 1,
+          "Quantity": 3}
+      ],
+      "lines_summary": {
+          "HD SEGMENTS": {
+            "Scheduled": "ALL_ZERO",
+            "Unscheduled": "ALL_ZERO"
+          },
+          "NON-HD SEGMENTS": {
+            "Scheduled": {
+              "VERSIONS": 3,
+              "POCKETS": 3,
+              "QTY": 10,
+              "5Digit or less": 10,
+              "ORIGIN": 10
+            },
+            "Unscheduled": "ALL_ZERO"
+          }
+        }
     }
   },
   {
@@ -246,7 +368,37 @@
         "24MXD04_LASCANR1_50774_36932_zip5_5prd.csv": {
           "MXD": 1
         }
-      }
+      },
+            "summary_splits": [
+        {
+          "Version-ID": "FAK001",
+          "Line Appears On": 1,
+          "Quantity": 1},
+        {
+          "Version-ID": "LCN001",
+          "Line Appears On": 1,
+          "Quantity": 1},
+        {
+          "Version-ID": "TWC001",
+          "Line Appears On": 1,
+          "Quantity": 5}
+      ],
+      "lines_summary": {
+          "HD SEGMENTS": {
+            "Scheduled": "ALL_ZERO",
+            "Unscheduled": "ALL_ZERO"
+          },
+          "NON-HD SEGMENTS": {
+            "Scheduled": {
+              "VERSIONS": 3,
+              "POCKETS": 3,
+              "QTY": 7,
+              "5Digit or less": 7,
+              "ORIGIN": 7
+            },
+            "Unscheduled": "ALL_ZERO"
+          }
+        }
     }
   },
   {
@@ -297,7 +449,37 @@
         "24MXD04_LASCANR1_50774_36932_zip5_6prd.csv": {
           "MXD": 1
         }
-      }
+      },
+            "summary_splits": [
+        {
+          "Version-ID": "FAK001",
+          "Line Appears On": 1,
+          "Quantity": 1},
+        {
+          "Version-ID": "LCN001",
+          "Line Appears On": 1,
+          "Quantity": 1},
+        {
+          "Version-ID": "TWC001",
+          "Line Appears On": 1,
+          "Quantity": 6}
+      ],
+      "lines_summary": {
+          "HD SEGMENTS": {
+            "Scheduled": "ALL_ZERO",
+            "Unscheduled": "ALL_ZERO"
+          },
+          "NON-HD SEGMENTS": {
+            "Scheduled": {
+              "VERSIONS": 3,
+              "POCKETS": 3,
+              "QTY": 8,
+              "5Digit or less": 8,
+              "ORIGIN": 8
+            },
+            "Unscheduled": "ALL_ZERO"
+          }
+        }
     }
   },
   {
@@ -344,7 +526,37 @@
         "24MXD04_LASCANR1_50774_36932_zip5_9std.csv": {
           "MXD": 2
         }
-      }
+      },
+            "summary_splits": [
+        {
+          "Version-ID": "FAK001",
+          "Line Appears On": 1,
+          "Quantity": 4},
+        {
+          "Version-ID": "LCN001",
+          "Line Appears On": 1,
+          "Quantity": 2},
+        {
+          "Version-ID": "TWC001",
+          "Line Appears On": 1,
+          "Quantity": 3}
+      ],
+      "lines_summary": {
+          "HD SEGMENTS": {
+            "Scheduled": "ALL_ZERO",
+            "Unscheduled": "ALL_ZERO"
+          },
+          "NON-HD SEGMENTS": {
+            "Scheduled": {
+              "VERSIONS": 3,
+              "POCKETS": 3,
+              "QTY": 9,
+              "5Digit or less": 9,
+              "ORIGIN": 9
+            },
+            "Unscheduled": "ALL_ZERO"
+          }
+        }
     }
   },
   {
@@ -403,7 +615,37 @@
         "24MXD04_LASCANR1_50774_36932_zip5_10std.csv": {
           "five_digit": 2
         }
-      }
+      },
+            "summary_splits": [
+        {
+          "Version-ID": "FAK001",
+          "Line Appears On": 1,
+          "Quantity": 5},
+        {
+          "Version-ID": "LCN001",
+          "Line Appears On": 1,
+          "Quantity": 2},
+        {
+          "Version-ID": "TWC001",
+          "Line Appears On": 1,
+          "Quantity": 3}
+      ],
+      "lines_summary": {
+          "HD SEGMENTS": {
+            "Scheduled": "ALL_ZERO",
+            "Unscheduled": "ALL_ZERO"
+          },
+          "NON-HD SEGMENTS": {
+            "Scheduled": {
+              "VERSIONS": 3,
+              "POCKETS": 3,
+              "QTY": 10,
+              "5Digit or less": 10,
+              "ORIGIN": 10
+            },
+            "Unscheduled": "ALL_ZERO"
+          }
+        }
     }
   },
   {
@@ -462,7 +704,37 @@
         "24MXD04_LASCANR1_50774_36932_zip5_14std.csv": {
           "three_digit": 2
         }
-      }
+      },
+            "summary_splits": [
+        {
+          "Version-ID": "FAK001",
+          "Line Appears On": 1,
+          "Quantity": 9},
+        {
+          "Version-ID": "LCN001",
+          "Line Appears On": 1,
+          "Quantity": 2},
+        {
+          "Version-ID": "TWC001",
+          "Line Appears On": 1,
+          "Quantity": 3}
+      ],
+      "lines_summary": {
+          "HD SEGMENTS": {
+            "Scheduled": "ALL_ZERO",
+            "Unscheduled": "ALL_ZERO"
+          },
+          "NON-HD SEGMENTS": {
+            "Scheduled": {
+              "VERSIONS": 3,
+              "POCKETS": 3,
+              "QTY": 14,
+              "5Digit or less": 14,
+              "ORIGIN": 14
+            },
+            "Unscheduled": "ALL_ZERO"
+          }
+        }
     }
   },
   {
@@ -521,7 +793,37 @@
         "24MXD04_LASCANR1_50774_36932_zip5_15std.csv": {
           "five_digit": 2
         }
-      }
+      },
+            "summary_splits": [
+        {
+          "Version-ID": "FAK001",
+          "Line Appears On": 1,
+          "Quantity": 10},
+        {
+          "Version-ID": "LCN001",
+          "Line Appears On": 1,
+          "Quantity": 2},
+        {
+          "Version-ID": "TWC001",
+          "Line Appears On": 1,
+          "Quantity": 3}
+      ],
+      "lines_summary": {
+          "HD SEGMENTS": {
+            "Scheduled": "ALL_ZERO",
+            "Unscheduled": "ALL_ZERO"
+          },
+          "NON-HD SEGMENTS": {
+            "Scheduled": {
+              "VERSIONS": 3,
+              "POCKETS": 3,
+              "QTY": 15,
+              "5Digit or less": 15,
+              "ORIGIN": 15
+            },
+            "Unscheduled": "ALL_ZERO"
+          }
+        }
     }
   },
    {
@@ -568,7 +870,37 @@
         "24MXD04_LASCANR1_50774_zip5_cart_5prd.csv": {
           "MXD": 1
         }
-      }
+      },
+            "summary_splits": [
+        {
+          "Version-ID": "FAK001",
+          "Line Appears On": 1,
+          "Quantity": 1},
+        {
+          "Version-ID": "LCN001",
+          "Line Appears On": 1,
+          "Quantity": 1},
+        {
+          "Version-ID": "TWC001",
+          "Line Appears On": 1,
+          "Quantity": 5}
+      ],
+      "lines_summary": {
+          "HD SEGMENTS": {
+            "Scheduled": "ALL_ZERO",
+            "Unscheduled": "ALL_ZERO"
+          },
+          "NON-HD SEGMENTS": {
+            "Scheduled": {
+              "VERSIONS": 3,
+              "POCKETS": 3,
+              "QTY": 7,
+              "5Digit or less": 7,
+              "ORIGIN": 7
+            },
+            "Unscheduled": "ALL_ZERO"
+          }
+        }
     }
   },
   {
@@ -619,7 +951,38 @@
         "24MXD04_LASCANR1_50774_zip5_cart_6prd.csv": {
           "MXD": 1
         }
-      }
+      },
+            "summary_splits": [
+        {
+          "Version-ID": "FAK001",
+          "Line Appears On": 1,
+          "Quantity": 1},
+        {
+          "Version-ID": "LCN001",
+          "Line Appears On": 1,
+          "Quantity": 1},
+        {
+          "Version-ID": "TWC001",
+          "Line Appears On": 1,
+          "Quantity": 6}
+      ],
+      "lines_summary": {
+          "HD SEGMENTS": {
+            "Scheduled": "ALL_ZERO",
+            "Unscheduled": "ALL_ZERO"
+          },
+          "NON-HD SEGMENTS": {
+            "Scheduled": {
+              "VERSIONS": 3,
+              "POCKETS": 3,
+              "QTY": 8,
+              "CR Basic": 6,
+              "5Digit or less": 2,
+              "ORIGIN": 8
+            },
+            "Unscheduled": "ALL_ZERO"
+          }
+        }
     }
   },
   {
@@ -678,7 +1041,37 @@
         "24MXD04_LASCANR1_50774_zip5_cart_10std.csv": {
           "CR": 3
         }
-      }
+      },
+            "summary_splits": [
+        {
+          "Version-ID": "FAK001",
+          "Line Appears On": 1,
+          "Quantity": 4},
+        {
+          "Version-ID": "LCN001",
+          "Line Appears On": 1,
+          "Quantity": 3},
+        {
+          "Version-ID": "TWC001",
+          "Line Appears On": 1,
+          "Quantity": 3}
+      ],
+      "lines_summary": {
+          "HD SEGMENTS": {
+            "Scheduled": "ALL_ZERO",
+            "Unscheduled": "ALL_ZERO"
+          },
+          "NON-HD SEGMENTS": {
+            "Scheduled": {
+              "VERSIONS": 3,
+              "POCKETS": 3,
+              "QTY": 10,
+              "CR Basic": 10,
+              "ORIGIN": 10
+            },
+            "Unscheduled": "ALL_ZERO"
+          }
+        }
     }
   },
    {
@@ -705,7 +1098,30 @@
         "24MXD04_AVS_15131_zip5_cart_124std.csv": {
           "CR": 124
         }
-      }
+      },
+            "summary_splits": [
+        {
+          "Version-ID": "AVS001",
+          "Line Appears On": 1,
+          "Quantity": 124}
+
+      ],
+      "lines_summary": {
+          "HD SEGMENTS": {
+            "Scheduled": "ALL_ZERO",
+            "Unscheduled": "ALL_ZERO"
+          },
+          "NON-HD SEGMENTS": {
+            "Scheduled": {
+              "VERSIONS": 1,
+              "POCKETS": 1,
+              "QTY": 124,
+              "CR Basic": 124,
+              "ORIGIN": 124
+            },
+            "Unscheduled": "ALL_ZERO"
+          }
+        }
     }
   },
    {
@@ -732,7 +1148,29 @@
         "24MXD04_AVS_15131_zip5_cart_125std.csv": {
           "HD": 125
         }
-      }
+      },
+            "summary_splits": [
+        {
+          "Version-ID": "AVS001",
+          "Line Appears On": 1,
+          "Quantity": 125}
+      ],
+      "lines_summary": {
+          "HD SEGMENTS": {
+            "Scheduled": "ALL_ZERO",
+            "Unscheduled": "ALL_ZERO"
+          },
+          "NON-HD SEGMENTS": {
+            "Scheduled": {
+              "VERSIONS": 1,
+              "POCKETS": 1,
+              "QTY": 125,
+              "SAT/HDP/HD": 125,
+              "ORIGIN": 125
+            },
+            "Unscheduled": "ALL_ZERO"
+          }
+        }
     }
   },
      {
@@ -759,7 +1197,29 @@
         "24MXD04_AVS_15131_zip5_cart_299std.csv": {
           "HD": 299
         }
-      }
+      },
+            "summary_splits": [
+        {
+          "Version-ID": "AVS001",
+          "Line Appears On": 1,
+          "Quantity": 299}
+      ],
+      "lines_summary": {
+          "HD SEGMENTS": {
+            "Scheduled": "ALL_ZERO",
+            "Unscheduled": "ALL_ZERO"
+          },
+          "NON-HD SEGMENTS": {
+            "Scheduled": {
+              "VERSIONS": 1,
+              "POCKETS": 1,
+              "QTY": 299,
+              "SAT/HDP/HD": 299,
+              "ORIGIN": 299
+            },
+            "Unscheduled": "ALL_ZERO"
+          }
+        }
     }
   },
    {
@@ -782,7 +1242,29 @@
         "24MXD04_AVS_15131_zip5_cart_300std.csv": {
           "HD_plus": 300
         }
-      }
+      },
+            "summary_splits": [
+        {
+          "Version-ID": "AVS001",
+          "Line Appears On": 1,
+          "Quantity": 300}
+      ],
+      "lines_summary": {
+          "HD SEGMENTS": {
+            "Scheduled": "ALL_ZERO",
+            "Unscheduled": "ALL_ZERO"
+          },
+          "NON-HD SEGMENTS": {
+            "Scheduled": {
+              "VERSIONS": 1,
+              "POCKETS": 1,
+              "QTY": 300,
+              "SAT/HDP/HD": 300,
+              "ORIGIN": 300
+            },
+            "Unscheduled": "ALL_ZERO"
+          }
+        }
     }
   }
 

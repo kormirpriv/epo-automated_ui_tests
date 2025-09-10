@@ -16,6 +16,8 @@ from utils.validator import (
     process_summary_file,
     process_report_file,
     process_aan_report,
+    process_lines_summary_file,
+    process_summary_splits_file,
 )
 from utils.waiters import wait_for_completion
 
@@ -157,11 +159,22 @@ class TestJobOptimizationAddANameReport:
                             errors = process_summary_file(
                                 file, expected_results["locations"]
                             )
+                            errors.extend(
+                                process_lines_summary_file(
+                                    file, expected_results["lines_summary"]
+                                )
+                            )
+                            errors.extend(
+                                process_summary_splits_file(
+                                    file, expected_results["summary_splits"]
+                                )
+                            )
                         else:
                             # validates version report
                             errors = process_report_file(
                                 file, expected_results[filename]
                             )
+
                         assert (
                             not errors
                         ), f"Mismatches found in report {filename}:\n" + "\n".join(

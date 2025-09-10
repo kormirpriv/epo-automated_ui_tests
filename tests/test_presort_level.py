@@ -16,9 +16,10 @@ from utils.job_client import JobClient
 from utils.report_parser import parse_summary_split, parse_report
 from utils.sftp_client import SFTPClient
 from utils.validator import (
-    compare_nested_dicts,
     process_summary_file,
     process_report_file,
+    process_lines_summary_file,
+    process_summary_splits_file,
 )
 from utils.waiters import wait_for_completion
 
@@ -112,6 +113,17 @@ class TestJobOptimizationReport:
                         errors = process_summary_file(
                             file, expected_results["locations"]
                         )
+                        errors.extend(
+                            process_lines_summary_file(
+                                file, expected_results["lines_summary"]
+                            )
+                        )
+                        errors.extend(
+                            process_summary_splits_file(
+                                file, expected_results["summary_splits"]
+                            )
+                        )
+
                     else:
                         errors = process_report_file(file, expected_results[filename])
                     assert (
