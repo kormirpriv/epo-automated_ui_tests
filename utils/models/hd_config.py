@@ -25,6 +25,7 @@ class HdConfig:
     unscheduled_min_per: int = 0
     unscheduled_min_std: int = 0
     max_pieces: int = 0
+    include_origin_hd: bool = True
 
     @classmethod
     def from_configuration(cls, configuration: Dict[str, Any]) -> "HdConfig":

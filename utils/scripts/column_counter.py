@@ -21,6 +21,5 @@ def count_columns(file_path: str) -> int:
 
 
 if __name__ == "__main__":
-    # path = "C:/Users/MiroslawKordiak/Documents/EPO/pliki_testowe_epo/25MXD38_18286-31_COSTCO_Connections_TX.txt"
-    path = "C:/Users/MiroslawKordiak/Documents/EPO/pliki_testowe_epo/24MXD04_TWC_36932_zip3_5prd.csv"
+    path = ""
     print("Numer of columns:", count_columns(path))
