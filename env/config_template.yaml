@@ -35,6 +35,6 @@ postal_configuration:
     direct_sort_pallet_helper_unscheduled_beyond_capacity: ${DIRECT_SORT_PALLET_HELPER_UNSCHEDULED_BEYOND_CAPACITY}
     scf_pallet_helper_scheduled_beyond_capacity: ${SCF_PALLET_HELPER_SCHEDULED_BEYOND_CAPACITY}
     scf_pallet_helper_unscheduled_beyond_capacity: ${SCF_PALLET_HELPER_UNSCHEDULED_BEYOND_CAPACITY}
-    include_origin_hd: $(INCLUDE_ORIGIN_HD}
+    include_origin_hd: ${INCLUDE_ORIGIN_HD}
 
 
