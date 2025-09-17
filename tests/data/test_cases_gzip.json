@@ -1,0 +1,55 @@
+[
+  {
+    "id": "gzip_csv_short",
+    "local_files": [
+      "24MXD04_FISALAD1_17329_zip5_15std.csv",
+      "24MXD04_LASCANR1_50774_36932_zip5_15std.csv",
+      "24MXD04_TWC_36932_zip5_15std.csv"
+    ],
+    "bct_file_path": "tests/data/bct_files/gzip/bct_zip5_15std.xlsx",
+    "results": {
+      "17329-FISH ALASKA.xlsx": {
+        "sortation": {
+          "three_digit": { "before_non_hd": 10, "after_non_hd": 0 },
+          "five_digit": { "before_non_hd": 0, "after_non_hd": 10 }
+        }
+      },
+      "36932-Twice.xlsx": {
+        "sortation": {
+          "mxd": { "before_non_hd": 3, "after_non_hd": 0 },
+          "five_digit": { "before_non_hd": 0, "after_non_hd": 3 }
+        }
+      },
+      "50774-LASCANA.xlsx": {
+        "sortation": {
+          "mxd": { "before_non_hd": 2, "after_non_hd": 0 },
+          "five_digit": { "before_non_hd": 0, "after_non_hd": 2 }
+        }
+      },
+      "summary": "Summary Split - test_gzip_csv_short.xlsx",
+      "locations": {
+        "24MXD04_FISALAD1_17329_zip5_15std.csv": { "five_digit": 10 },
+        "24MXD04_TWC_36932_zip5_15std.csv": { "five_digit": 3 },
+        "24MXD04_LASCANR1_50774_36932_zip5_15std.csv": { "five_digit": 2 }
+      },
+      "summary_splits": [
+        { "Version-ID": "FAK001", "Line Appears On": 1, "Quantity": 10 },
+        { "Version-ID": "LCN001", "Line Appears On": 1, "Quantity": 2 },
+        { "Version-ID": "TWC001", "Line Appears On": 1, "Quantity": 3 }
+      ],
+      "lines_summary": {
+        "HD SEGMENTS": { "Scheduled": "ALL_ZERO", "Unscheduled": "ALL_ZERO" },
+        "NON-HD SEGMENTS": {
+          "Scheduled": {
+            "VERSIONS": 3,
+            "POCKETS": 3,
+            "QTY": 15,
+            "5Digit or less": 15,
+            "ORIGIN": 15
+          },
+          "Unscheduled": "ALL_ZERO"
+        }
+      }
+    }
+  }
+]
