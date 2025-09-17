@@ -1,3 +1,6 @@
+import gzip
+import shutil
+import tempfile
 from logging import getLogger
 import os
 import time
@@ -28,7 +31,6 @@ class FileUploader:
         remote_target_path: str = "/Input/",
     ) -> list[str]:
         uploaded_files = []
-
         for file in local_files:
             local_file_path = (
                 Path(file) if os.path.isabs(file) else Path(local_dir) / file
@@ -160,5 +162,82 @@ class FileUploader:
                     archive_files.append(archive_file)
                 elif error_file:
                     error_files.append(error_file)
+
+        return archive_files, error_files, uploaded_files
+
+    @staticmethod
+    def process_gzip_files(
+        sftp_client: SFTPClient,
+        local_files: list[str],
+        dir: str = "",
+        max_wait: int = 300,
+        check_in_error: bool = False,
+        base_path_sftp: str = ".",
+    ):
+        base_path_sftp = base_path_sftp.rstrip("/")
+        archive_dir = f"{base_path_sftp}/Archive/"
+        error_dir = f"{base_path_sftp}/Error/"
+        input_dir = f"{base_path_sftp}/Input/"
+        with tempfile.TemporaryDirectory() as temp_dir:
+            gzipped_files: list[str] = []
+            for file_path_str in local_files:
+                file_name = Path(file_path_str).name
+                if file_name.lower().endswith((".dmt", ".fmt")):
+                    logger.debug(f"Skipped files: {file_name}")
+                    continue
+                full_file_path = (Path(dir) / file_name).resolve()
+                if not full_file_path.exists():
+                    logger.warning(f"File doesn't exist: {full_file_path}")
+                    continue
+                gz_temp_path = Path(temp_dir) / (file_name)
+                try:
+                    with open(full_file_path, "rb") as f_in, gzip.open(
+                        gz_temp_path, "wb"
+                    ) as f_out:
+                        shutil.copyfileobj(f_in, f_out)
+                    gzipped_files.append(gz_temp_path.name)
+                    logger.debug(f"Gzipped file: {file_name}")
+                except Exception as e:
+                    logger.error(f"Error with gzip {file_name}: {e}")
+                    continue
+
+            uploaded_files = (
+                FileUploader.upload_address_files(
+                    sftp_client=sftp_client,
+                    local_files=gzipped_files,
+                    local_dir=temp_dir,
+                    remote_target_path=input_dir,
+                )
+                if base_path_sftp == "."
+                else FileUploader.upload_append_files(
+                    sftp_client=sftp_client,
+                    local_files=local_files,
+                    local_dir=dir,
+                    remote_target_path=input_dir,
+                )
+            )
+
+            archive_files = []
+            error_files = []
+
+            if "generated_mapping_files" not in str(dir):
+
+                for file in uploaded_files:
+                    logger.info(msg=f"Processing {file}")
+
+                    archive_file, error_file = FileUploader.wait_for_file_status(
+                        sftp_client=sftp_client,
+                        file=file,
+                        archive_dir=archive_dir,
+                        error_dir=error_dir,
+                        input_dir=input_dir,
+                        max_wait=max_wait,
+                        check_in_error=check_in_error,
+                    )
+
+                    if archive_file:
+                        archive_files.append(archive_file)
+                    elif error_file:
+                        error_files.append(error_file)
 
         return archive_files, error_files, uploaded_files
