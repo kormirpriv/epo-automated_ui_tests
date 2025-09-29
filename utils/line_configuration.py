@@ -1,11 +1,9 @@
-import time
-from contextlib import contextmanager
-
-from utils.api_client import APIClient
 import base64
+from contextlib import contextmanager
 from logging import getLogger
 from pathlib import Path
 
+from utils.api_client import APIClient
 from utils.auth import auth_token
 
 logger = getLogger(__name__)
@@ -141,7 +139,6 @@ def config_lines(
     solvent_ink: bool = False,
     config_dict: list = None,
 ):
-
     auth_token_admin = auth_token(
         configuration,
         user=configuration.get("token_auth").get("admin_username"),
@@ -174,5 +171,13 @@ def config_lines(
         configure_facility_and_lines(api_client, facilities=line_configuration)
         yield
     finally:
+        refreshed_token = auth_token(
+            configuration,
+            user=configuration.get("token_auth").get("admin_username"),
+            pswd=configuration.get("token_auth").get("admin_password"),
+        )
+        api_client = APIClient(
+            base_url=configuration["api"]["url"], token=refreshed_token
+        )
         remove_facilities(api_client)
         configure_facility_and_lines(api_client, facilities=initial_line_configuration)

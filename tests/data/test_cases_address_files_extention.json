@@ -1,0 +1,28 @@
+[
+    {
+        "id": "tsv_dmt",
+        "local_files": ["multibind_56976_ST935_500.tsv"],
+        "mapping_template_file": "quad_tsv_template.dmt"
+    },
+    {
+        "id": "csv_dmt",
+        "local_files": ["24MXD04_AVS_15131_zip5_cart_124std.csv"],
+        "mapping_template_file": "address_file_mapping.dmt"
+    },
+    {
+          "id": "txt_dmt",
+          "local_files": ["24MXD04_AVS_15131_zip5_cart_124std.txt"],
+          "mapping_template_file": "address_file_mapping.dmt"
+      },
+     {
+        "id": "dav_fmt",
+        "local_files": ["MEM079_C52NPY0_ST935_500.dav"],
+        "mapping_template_file": "MEM079_C52NPY0_ST935_500.fmt"
+    },
+    {
+          "id": "txt_fmt",
+          "local_files": ["MEM079_C52NPY0_ST935_500.txt"],
+          "mapping_template_file": "MEM079_C52NPY0_ST935_500.fmt"
+      }
+
+]
