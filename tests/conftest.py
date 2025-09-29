@@ -1,15 +1,12 @@
 import logging
-import shutil
-import time
-from contextlib import contextmanager
-from logging import config, getLogger
-
 import os
+import shutil
+from logging import config, getLogger
+from pathlib import Path
 from typing import Generator
 
 import pytest
 import yaml
-from pathlib import Path
 
 from utils.api_client import APIClient
 from utils.auth import auth_token
@@ -17,10 +14,10 @@ from utils.file_downloader import FileDownloader
 from utils.file_generators import generate_append_version_excel
 from utils.file_uploader import FileUploader
 from utils.job_client import JobClient
+from utils.line_configuration import config_lines
 from utils.models.hd_config import HdConfig
 from utils.report_saver import save_reports
 from utils.sftp_client import SFTPClient
-from utils.line_configuration import config_lines
 
 logger = getLogger(__name__)
 
@@ -126,6 +123,12 @@ def hd_configuration(configuration: dict):
     response.raise_for_status()
     logging.info(f"Added HD configuration for tests - {hd_config.as_dict()}")
     yield
+    refreshed_token = auth_token(
+        configuration,
+        user=configuration.get("token_auth").get("admin_username"),
+        pswd=configuration.get("token_auth").get("admin_password"),
+    )
+    api_client = APIClient(base_url=configuration["api"]["url"], token=refreshed_token)
     response = api_client.patch(endpoint="configs/hd-config", json=initial_hd_config)
     response.raise_for_status()
     logging.info(
@@ -216,20 +219,23 @@ def mapping_file_factory(tmp_path_factory) -> callable:
         / "generated_mapping_files"
     )
     created_files = []
-    template_mapping_file = (
-        Path(__file__).resolve().parent.parent
-        / "tests"
-        / "data"
-        / "templates"
-        / "address_file_mapping.dmt"
+    template_dir = (
+        Path(__file__).resolve().parent.parent / "tests" / "data" / "templates"
     )
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    def _create(file_names: list[str], extension: str):
+    def _create(
+        file_names: list[str],
+        extension: str,
+        template_file: str = "address_file_mapping.dmt",
+    ):
+        template_path = template_dir / template_file
+        if not template_path.exists():
+            raise FileNotFoundError(f"Template {template_path} not found")
         for file_name in file_names:
             file_name_with_ext = f"{str(file_name).split(".")[0]}{extension}"
             target_path = output_dir / file_name_with_ext
-            shutil.copy(template_mapping_file, target_path)
+            shutil.copy(template_path, target_path)
             created_files.append(file_name_with_ext)
 
         return created_files

@@ -1,6 +1,7 @@
 import gzip
 import shutil
 import tempfile
+import datetime
 from logging import getLogger
 import os
 import time
@@ -77,6 +78,47 @@ class FileUploader:
         return uploaded_files
 
     @staticmethod
+    def parse_file_timestamp(filename: str) -> datetime:
+        """Parsing timestamp from file name , uses of the name part after "-"."""
+        stem = Path(filename).stem
+        timestamp_str = stem.split("-", 1)[1]
+        ts = datetime.datetime.fromisoformat(timestamp_str)
+        if ts.tzinfo is None:
+            local_tz = datetime.now().astimezone().tzinfo
+            ts = ts.replace(tzinfo=local_tz)
+        return ts
+
+    @staticmethod
+    def get_latest_address_file(
+        sftp_client, directory: str, file: str, time_start: datetime
+    ) -> str | None:
+        """Return the newest file from directory with ts gt time_start"""
+        if hasattr(sftp_client, "listdir"):
+            files = sftp_client.listdir(directory)
+        elif hasattr(sftp_client, "list_dir"):
+            files = sftp_client.list_dir(directory)
+        else:
+            raise AttributeError("SFTP client doesn't support listing of directory")
+        if time_start.tzinfo is None:
+            local_tz = datetime.datetime.now().astimezone().tzinfo
+            time_start = time_start.replace(tzinfo=local_tz)
+        prefix = Path(file).stem
+        ext = Path(file).suffix.lstrip(".")
+        candidates = [
+            f
+            for f in files
+            if f.startswith(prefix + "-")
+            and FileUploader.parse_file_timestamp(f) > time_start
+            and Path(f).suffix.lstrip(".").lower() == ext.lower()
+        ]
+
+        if not candidates:
+            return None
+        latest_file = max(candidates, key=FileUploader.parse_file_timestamp)
+        logger.info(f"GET latest file from ARCHIVE: {latest_file}")
+        return latest_file
+
+    @staticmethod
     def wait_for_file_status(
         sftp_client: SFTPClient,
         file: str,
@@ -87,22 +129,26 @@ class FileUploader:
         sleep_time: int = 5,
         check_in_error: bool = False,
     ) -> tuple[str | None, str | None]:
+        start_time = datetime.datetime.now()
         waited_time = 0
-
+        filename = Path(file)
+        file_name = filename.stem
         while waited_time < max_wait:
-            in_archive, archive_file_name = FileUploader.file_exists(
-                sftp_client, archive_dir, file
+            archive_file_name = FileUploader.get_latest_address_file(
+                sftp_client, archive_dir, file, start_time
             )
-            in_input, _ = FileUploader.file_exists(sftp_client, input_dir, file)
+            in_input = FileUploader.get_latest_address_file(
+                sftp_client, input_dir, file, start_time
+            )
 
-            if in_archive and not in_input:
+            if archive_file_name and not in_input:
                 return archive_file_name, None
 
             if check_in_error:
-                in_error, error_file_name = FileUploader.file_exists(
-                    sftp_client, error_dir, file
+                error_file_name = FileUploader.get_latest_address_file(
+                    sftp_client, error_dir, file, start_time
                 )
-                if in_error:
+                if error_file_name:
                     return None, error_file_name
 
             time.sleep(sleep_time)
@@ -115,7 +161,7 @@ class FileUploader:
         sftp_client: SFTPClient,
         local_files: list[str],
         dir: str = "",
-        max_wait: int = 300,
+        max_wait: int = 60,
         check_in_error: bool = False,
         base_path_sftp: str = ".",
     ):
