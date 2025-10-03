@@ -2,9 +2,11 @@ import requests
 
 
 class APIClient:
-    def __init__(self, base_url: str, token: str):
+    def __init__(self, base_url: str, token: str, request_app: str = None):
         self.base_url = base_url
         self.headers = {"Authorization": f"Bearer {token}"}
+        if request_app:
+            self.request_app = self.headers.update({"request_app": f"{request_app}"})
         self.verify = False
 
     def post(

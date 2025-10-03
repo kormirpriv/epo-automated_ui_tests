@@ -41,6 +41,7 @@ jobs:
           SFTP_PASSWORD: ${{secrets.SFTP_PASSWORD_SQ3}}
 
           API_BASE_URL: ${{vars.API_BASE_URL}}
+          API_USER_MANAGEMENT_URL: ${{vars.API_USER_MANAGEMENT_URL}}
 
           POSTAGE_PK: ${{vars.POSTAGE_PK}}
           JOB_TIMEOUT: ${{vars.JOB_TIMEOUT}}

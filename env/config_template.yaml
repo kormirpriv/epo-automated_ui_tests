@@ -1,5 +1,6 @@
 api:
   url: ${API_BASE_URL}
+  user_management_url: ${API_USER_MANAGEMENT_URL}
 token_auth:
   token_url: ${ROPC_SPN_URL}
   user_manager_url: ${USER_MANAGER_URL}
