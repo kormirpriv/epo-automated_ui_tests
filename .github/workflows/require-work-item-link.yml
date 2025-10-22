@@ -1,0 +1,11 @@
+name: Require Work Item Link
+  
+on:
+  pull_request:
+    types: [opened, reopened, edited, synchronize]
+
+jobs:
+  check-work-item:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: danhellem/github-actions-pr-is-linked-to-work-item@v1.2
