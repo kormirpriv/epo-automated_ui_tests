@@ -1,0 +1,37 @@
+name: Postal API Tests CI
+
+on:
+  # Temporarily disable automatic triggers
+  # push:
+  #   branches:
+  #     - main
+  # pull_request:
+  #   types:
+  #     - opened
+  #     - synchronize
+  workflow_dispatch:
+
+jobs:
+  ci:
+    name: CI
+    permissions:
+      security-events: write
+      contents: read
+      actions: read
+    uses: Quad-Acquisitions/epo-workflow-factory/.github/workflows/ci.yml@v1
+    secrets: inherit
+
+  build-and-push:
+    needs: ci
+    name: CI
+    permissions:
+      security-events: write
+      packages: write
+      contents: read
+      actions: read
+      pull-requests: write
+    uses: Quad-Acquisitions/epo-workflow-factory/.github/workflows/build-and-push.yml@v1
+    with:
+      build-only: ${{ github.ref != 'refs/heads/main' }}
+      no-image-ref-update: true
+    secrets: inherit
