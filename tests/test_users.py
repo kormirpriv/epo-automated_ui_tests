@@ -1,6 +1,7 @@
 import logging
 import random
 import pytest
+import jwt
 
 from pydantic import ValidationError
 from utils.api_client import APIClient
@@ -24,19 +25,8 @@ def api_client(configuration: dict, auth_token_admin: str) -> APIClient:
 
 
 @pytest.fixture
-def create_user(api_client: APIClient):
-    response = api_client.get("")
-    response.raise_for_status()
-    try:
-        users = Users(**response.json())
-    except ValidationError as e:
-        logger.error(f"Unexpected response for get 'addresses/files/unused': {e}")
-        raise AssertionError(e)
-
-    tenant_uuid = next(
-        (u.tenant_uuid for u in users.data if u.tenant_name == "SQ3"), None
-    )
-
+def create_user(api_client: APIClient, auth_token_admin: str) -> User:
+    decoded_token = jwt.decode(auth_token_admin, options={"verify_signature": False})
     payload = {
         "first_name": first_name,
         "last_name": last_name,
@@ -44,7 +34,7 @@ def create_user(api_client: APIClient):
         "phone_number": "",
         "phone_ext": "",
         "roles": ["user"],
-        "tenant_uuid": tenant_uuid,
+        "tenant_uuid": decoded_token["tenant_uuid"],
     }
 
     response = api_client.post("", json=payload)
@@ -56,7 +46,7 @@ def create_user(api_client: APIClient):
     try:
         user = User(**response.json())
     except ValidationError as e:
-        logger.error(f"Unexpected response for get 'addresses/files/unused': {e}")
+        logger.error(f"Validation errors in newly created user': {e}")
         raise AssertionError(e)
 
     yield user
